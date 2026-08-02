@@ -1,0 +1,5 @@
+# Everything here is free and meant to be found.
+User-agent: *
+Allow: /
+
+Sitemap: https://rahulatrkm.github.io/sitemap.xml
