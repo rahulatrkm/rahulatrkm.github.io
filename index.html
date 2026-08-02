@@ -4,17 +4,17 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Rahul — Software Engineer</title>
-<meta name="description" content="Software engineer in Hyderabad. Five years at Microsoft, Amazon and Lowe's building support, risk and supply-chain systems — plus sixteen side products shipped end to end." />
+<meta name="description" content="Software engineer in Hyderabad. I design the systems underneath the product at Microsoft — platforms, data pipelines and AI integrations — and build my own from a blank page." />
 <meta name="author" content="Rahul" />
 <meta name="color-scheme" content="dark light" />
 <meta name="theme-color" content="#06070b" />
 <link rel="canonical" href="https://rahulatrkm.github.io/" />
 <meta property="og:title" content="Rahul — Software Engineer" />
-<meta property="og:description" content="Five years at Microsoft, Amazon and Lowe's. Sixteen side products, all free and open source." />
+<meta property="og:description" content="I design the systems underneath the product — platforms, pipelines and AI integrations at Microsoft — and build my own from scratch." />
 <meta property="og:type" content="profile" />
 <meta property="og:url" content="https://rahulatrkm.github.io/" />
 <meta name="twitter:card" content="summary" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23090a0f'/><path d='M11 23V9h5a4 4 0 010 8h-5l6 6' stroke='%237c8cff' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c8cff'/><path d='M11.6 24.4V8.2h5.7a4.5 4.5 0 010 9h-5.7l7 7.2' fill='none' stroke='%2308090d' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,7 +40,7 @@
     --a1:#7c8cff; --a2:#4fd1c5; --a3:#f6a5c0;
     --p1:124,140,255; --p2:79,209,197; --p3:246,165,192;
     --glow:rgba(124,140,255,.5);
-    --trail:.10; --ink:.24;
+    --ink:.95;
     --radius:16px;
   }
   html[data-theme="light"]{
@@ -51,7 +51,7 @@
     --a1:#4b57d6; --a2:#0d9488; --a3:#c2557f;
     --p1:75,87,214; --p2:13,148,136; --p3:194,85,127;
     --glow:rgba(75,87,214,.3);
-    --trail:.11; --ink:.36;
+    --ink:.6;
   }
 
   *,*::before,*::after{box-sizing:border-box; margin:0; padding:0}
@@ -71,8 +71,8 @@
 
   /* ================= backdrop ================= */
   #veil{position:fixed; inset:0; z-index:-4; background:radial-gradient(125% 95% at 50% -12%, var(--bg-2), var(--bg) 62%)}
-  .aurora{position:fixed; inset:-30%; z-index:-3; pointer-events:none; filter:blur(100px); opacity:.42}
-  html[data-theme="light"] .aurora{opacity:.26}
+  .aurora{position:fixed; inset:-30%; z-index:-3; pointer-events:none; filter:blur(110px); opacity:.4}
+  html[data-theme="light"] .aurora{opacity:.24}
   .aurora i{position:absolute; display:block; border-radius:50%; mix-blend-mode:screen}
   html[data-theme="light"] .aurora i{mix-blend-mode:multiply}
   .aurora i:nth-child(1){width:48vw; height:48vw; left:1%;  top:2%;   background:var(--a1); animation:d1 30s ease-in-out infinite}
@@ -82,9 +82,7 @@
   @keyframes d2{50%{transform:translate3d(-13vw,15vh,0) scale(.82)}}
   @keyframes d3{50%{transform:translate3d(11vw,-13vh,0) scale(1.14)}}
 
-  #flow{position:fixed; inset:0; z-index:-2; pointer-events:none;
-        -webkit-mask-image:radial-gradient(120% 85% at 78% 40%, #000 30%, rgba(0,0,0,.35) 100%);
-        mask-image:radial-gradient(120% 85% at 78% 40%, #000 30%, rgba(0,0,0,.35) 100%)}
+  #flow{position:fixed; inset:0; z-index:-2; pointer-events:none}
   #grain{
     position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.028; mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -357,14 +355,16 @@
 <div class="wrap" id="top">
 
   <section class="hero" id="hero">
-    <p class="badge"><span class="ping" aria-hidden="true"></span> Hyderabad, India — open to interesting problems</p>
+    <p class="badge"><span class="ping" aria-hidden="true"></span> Hyderabad, India — researching, designing, shipping</p>
     <h1>Rahul</h1>
     <p class="typed"><b>I build</b> <span id="rot"></span><span class="caret" aria-hidden="true"></span></p>
-    <p class="sr">I build support that actually helps, systems that catch fraud quietly, and small tools that are properly finished.</p>
+    <p class="sr">I build systems other teams build on, things that did not exist yesterday, and research turned into shipped software.</p>
     <p class="lede">
-      Software Engineer II at Microsoft. Five years turning support, risk and supply-chain
-      systems into things people can actually use — plus sixteen side products shipped end
-      to end, from idea to live URL. I like problems where success is a number that moves.
+      Software Engineer II at Microsoft. I design and build the systems underneath the
+      product — onboarding frameworks, data pipelines and AI integrations that other teams
+      depend on. The part I like most comes before the code: digging into a problem nobody
+      has solved yet and working out what is actually possible. Sixteen products of my own,
+      taken from a blank page to a live URL.
     </p>
     <div class="cta">
       <a class="btn solid magnetic" href="#work">
@@ -389,13 +389,13 @@
     <div class="stat"><b data-to="5" data-suffix="+">0</b><span>years shipping production software</span></div>
     <div class="stat"><b data-to="84" data-prefix="$" data-suffix="M">0</b><span>projected revenue impact at Microsoft</span></div>
     <div class="stat"><b data-to="2" data-suffix="×">0</b><span>click-through on contextual self-help</span></div>
-    <div class="stat"><b data-to="16">0</b><span>side products live, free and open source</span></div>
+    <div class="stat"><b data-to="16">0</b><span>products designed and shipped on my own</span></div>
   </dl>
 
   <main>
 
     <section id="work">
-      <div class="head rv"><span class="n">01</span><h2>Things I've shipped</h2><span class="rule"></span></div>
+      <div class="head rv"><span class="n">01</span><h2>Things I've built</h2><span class="rule"></span></div>
       <ul class="grid rv" id="cards">
         <li class="card">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></span>
@@ -452,10 +452,10 @@
         <div>
           <div class="panel" role="tabpanel" id="p-ms" aria-labelledby="t-ms" tabindex="0">
             <h3>Software Engineer II <em>@ Microsoft</em></h3>
-            <p class="where">Hyderabad · Assist 365 and the Microsoft 365 Admin Center</p>
+            <p class="where">Hyderabad · Platform engineering for Assist 365 and the Microsoft 365 Admin Center</p>
             <ul>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Put help where the problem is. Deep-linked, contextual self-help in the Admin Center <strong>doubled click-through</strong> and carries <strong>$84M of projected revenue impact</strong>.</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Led the ChatGPT-powered insights integration, lifting <strong>Self-Help Success from 50% to 57%</strong> — more people solving their own problem, fewer tickets.</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Architected deep-linked, contextual guidance across the Microsoft 365 Admin Center — <strong>doubled click-through</strong> and <strong>$84M of projected revenue impact</strong>.</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Led the ChatGPT-powered insights integration — an AI resolution path built into the product, lifting <strong>success from 50% to 57%</strong>.</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Migrated Geneva actions from Unify to Assist 365 and built the onboarding framework, so new upstream services plug in instead of being wired by hand.</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Owned the <strong>France and Germany</strong> rollouts end to end, data residency and regulatory compliance included.</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Built the Floodgate survey system from scratch inside Assist 365 for large-scale customer feedback.</li>
@@ -637,10 +637,10 @@ if (reduced) {
 
 /* ---------------- typed rotator ---------------- */
 const PHRASES = [
-  "support that actually helps.",
-  "systems that catch fraud quietly.",
-  "small tools, properly finished.",
-  "things people keep coming back to.",
+  "systems other teams build on.",
+  "things that did not exist yesterday.",
+  "research into shipped software.",
+  "architecture that survives real scale.",
 ];
 const rot = document.getElementById("rot");
 if (reduced) {
@@ -747,119 +747,141 @@ if (fine && !reduced) {
   });
 }
 
-/* ---------------- flow field ----------------
-   Particles ride a smooth vector field and leave fading ribbons. The pointer
-   adds a swirl, a click sends a ring outward. Entirely decorative, so it stops
-   on hidden tabs and never starts under prefers-reduced-motion. */
+/* ---------------- ribbons ----------------
+   Every ribbon is a streamline: its head rides a smooth vector field and the
+   last fifty positions are kept and stroked as one continuous curve, tapering
+   and dimming toward the tail. Drawn additively so crossings bloom, cleared
+   every frame rather than smeared, so the lines stay crisp instead of muddy.
+   The pointer coils them around itself; a click throws a shockwave. */
 (function () {
   const cv = document.getElementById("flow");
   const ctx = cv.getContext("2d", { alpha: true });
   if (!ctx) return;
 
-  const SPEED = 1.15, REACH = 200, LIFE = 380;
-  let w = 0, h = 0, dpr = 1, parts = [], raf = 0, t = 0;
-  let mx = -1e5, my = -1e5, hasPointer = false;
-  let colors = [], trail = .1, ink = .3;
-  const rings = [];
+  const LEN = 50, SEGS = 4, REACH = 260;
+  let w = 0, h = 0, ribbons = [], raf = 0, t = 0;
+  let mx = -1e5, my = -1e5, want = 0, grip = 0;
+  let colors = [], ink = .95, light = false;
+  const shocks = [];
 
   const css = n => getComputedStyle(root).getPropertyValue(n).trim();
   function theme() {
     colors = [css("--p1") || "124,140,255", css("--p2") || "79,209,197", css("--p3") || "246,165,192"];
-    trail = parseFloat(css("--trail")) || .1;
-    ink = parseFloat(css("--ink")) || .3;
+    ink = parseFloat(css("--ink")) || .95;
+    light = root.dataset.theme === "light";
   }
 
-  const spawn = p => {
-    p.x = Math.random() * w; p.y = Math.random() * h;
-    p.px = p.x; p.py = p.y;
-    p.vx = 0; p.vy = 0;
-    p.life = Math.random() * LIFE;
-    p.c = (Math.random() * 3) | 0;
-    p.wgt = .55 + Math.random() * 1.15;
-    return p;
-  };
+  function seed(r, x, y) {
+    x = x === undefined ? Math.random() * w : x;
+    y = y === undefined ? Math.random() * h : y;
+    r.pts = r.pts || new Float32Array(LEN * 2);
+    for (let i = 0; i < LEN; i++) { r.pts[i * 2] = x; r.pts[i * 2 + 1] = y; }
+    r.vx = 0; r.vy = 0;
+    r.c = (Math.random() * 3) | 0;
+    r.wgt = .7 + Math.random() * 1.5;
+    r.age = 0;
+    r.span = 500 + Math.random() * 700;
+    return r;
+  }
 
   function size() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = Math.min(devicePixelRatio || 1, 2);
     w = innerWidth; h = innerHeight;
     cv.width = w * dpr; cv.height = h * dpr;
     cv.style.width = w + "px"; cv.style.height = h + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.lineCap = "round";
-    const want = Math.max(150, Math.min(460, Math.round((w * h) / 5400)));
-    parts = new Array(want).fill(0).map(() => spawn({}));
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    const n = Math.max(34, Math.min(120, Math.round((w * h) / 17000)));
+    ribbons = new Array(n).fill(0).map(() => seed({}));
   }
 
-  /* cheap smooth field — three offset sine terms read like curl noise */
+  /* three offset sines read like curl noise and cost almost nothing */
   function angleAt(x, y) {
-    const s = .0018;
-    return (Math.sin(x * s + t) + Math.sin(y * s * 1.35 - t * .7) + Math.sin((x + y) * s * .55 + t * .45)) * 1.45;
+    const s = .0015;
+    return (Math.sin(x * s + t) + Math.sin(y * s * 1.4 - t * .72) + Math.sin((x + y) * s * .55 + t * .42)) * 1.5;
+  }
+
+  function advance(r) {
+    let x = r.pts[0], y = r.pts[1];
+    const a = angleAt(x, y);
+    r.vx = r.vx * .9 + Math.cos(a) * 1.55;
+    r.vy = r.vy * .9 + Math.sin(a) * 1.55;
+
+    if (grip > .01) {
+      const dx = x - mx, dy = y - my, d = Math.hypot(dx, dy);
+      if (d < REACH && d > 1) {
+        const f = (1 - d / REACH) * (1 - d / REACH) * grip;
+        r.vx += (-dy / d) * f * 8.5 + (dx / d) * f * 2.6;
+        r.vy += (dx / d) * f * 8.5 + (dy / d) * f * 2.6;
+      }
+    }
+
+    for (const s of shocks) {
+      const dx = x - s.x, dy = y - s.y, d = Math.hypot(dx, dy) || 1;
+      const band = Math.abs(d - s.r);
+      if (band < 120) {
+        const f = (1 - band / 120) * s.amp;
+        r.vx += (dx / d) * f;
+        r.vy += (dy / d) * f;
+      }
+    }
+
+    const sp = Math.hypot(r.vx, r.vy);
+    if (sp > 9) { r.vx = r.vx / sp * 9; r.vy = r.vy / sp * 9; }
+
+    x += r.vx; y += r.vy;
+    r.pts.copyWithin(2, 0, (LEN - 1) * 2);
+    r.pts[0] = x; r.pts[1] = y;
+
+    if (++r.age > r.span || x < -120 || x > w + 120 || y < -120 || y > h + 120) seed(r);
+  }
+
+  /* head-to-tail in four chunks so the ribbon can taper without a stroke per point */
+  function paint(r, glowPass) {
+    const per = (LEN - 1) / SEGS;
+    for (let s = 0; s < SEGS; s++) {
+      const from = Math.round(s * per), to = Math.round((s + 1) * per);
+      const fade = 1 - s / SEGS;
+      ctx.beginPath();
+      ctx.moveTo(r.pts[from * 2], r.pts[from * 2 + 1]);
+      for (let i = from + 1; i <= to; i++) ctx.lineTo(r.pts[i * 2], r.pts[i * 2 + 1]);
+      const alpha = glowPass ? ink * .07 * fade : ink * (light ? .42 : .58) * fade;
+      ctx.strokeStyle = "rgba(" + colors[r.c] + "," + alpha + ")";
+      ctx.lineWidth = (glowPass ? 11 : 2.6) * r.wgt * (.45 + .55 * fade);
+      ctx.stroke();
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = light ? "source-over" : "lighter";
+    if (!light) for (const r of ribbons) paint(r, true);
+    for (const r of ribbons) paint(r, false);
+    ctx.globalCompositeOperation = "source-over";
   }
 
   function frame() {
-    t += .0022;
-
-    ctx.globalCompositeOperation = "destination-out";
-    ctx.fillStyle = "rgba(0,0,0," + trail + ")";
-    ctx.fillRect(0, 0, w, h);
-    ctx.globalCompositeOperation = "source-over";
-
-    for (let r = rings.length - 1; r >= 0; r--) {
-      rings[r].r += 7;
-      if (rings[r].r > Math.max(w, h)) rings.splice(r, 1);
+    t += .0021;
+    grip += (want - grip) * .07;
+    for (let i = shocks.length - 1; i >= 0; i--) {
+      shocks[i].r += 12;
+      shocks[i].amp *= .975;
+      if (shocks[i].amp < .35) shocks.splice(i, 1);
     }
-
-    const groups = [[], [], []];
-    for (const p of parts) {
-      const a = angleAt(p.x, p.y);
-      p.vx = p.vx * .86 + Math.cos(a) * SPEED * .34;
-      p.vy = p.vy * .86 + Math.sin(a) * SPEED * .34;
-
-      if (hasPointer) {
-        const dx = p.x - mx, dy = p.y - my;
-        const d = Math.hypot(dx, dy);
-        if (d < REACH && d > .5) {
-          const f = (1 - d / REACH) * (1 - d / REACH);
-          p.vx += (-dy / d) * f * 2.9 + (dx / d) * f * 1.5;
-          p.vy += (dx / d) * f * 2.9 + (dy / d) * f * 1.5;
-        }
-      }
-
-      for (const ring of rings) {
-        const dx = p.x - ring.x, dy = p.y - ring.y;
-        const d = Math.hypot(dx, dy) || 1;
-        const band = Math.abs(d - ring.r);
-        if (band < 95) {
-          const f = (1 - band / 95) * 1.9;
-          p.vx += (dx / d) * f;
-          p.vy += (dy / d) * f;
-        }
-      }
-
-      p.px = p.x; p.py = p.y;
-      p.x += p.vx; p.y += p.vy;
-
-      if (p.x < -40 || p.x > w + 40 || p.y < -40 || p.y > h + 40 || ++p.life > LIFE) { spawn(p); continue; }
-      groups[p.c].push(p);
-    }
-
-    for (let c = 0; c < 3; c++) {
-      const g = groups[c];
-      if (!g.length) continue;
-      ctx.strokeStyle = "rgba(" + colors[c] + "," + ink + ")";
-      ctx.lineWidth = .9;
-      ctx.beginPath();
-      for (const p of g) { ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); }
-      ctx.stroke();
-    }
-
+    for (const r of ribbons) advance(r);
+    draw();
     raf = requestAnimationFrame(frame);
   }
 
   const start = () => { if (!raf && !reduced) raf = requestAnimationFrame(frame); };
   const stop = () => { cancelAnimationFrame(raf); raf = 0; };
 
-  window.flowRetheme = () => { theme(); ctx.clearRect(0, 0, w, h); };
+  function still() {
+    for (let i = 0; i < LEN; i++) for (const r of ribbons) advance(r);
+    draw();
+  }
+
+  window.flowRetheme = () => { theme(); if (reduced) draw(); };
 
   const glow = document.getElementById("cursor");
   let gx = 0, gy = 0, tx = 0, ty = 0, gaf = 0;
@@ -870,20 +892,21 @@ if (fine && !reduced) {
   }
 
   addEventListener("pointermove", e => {
-    mx = e.clientX; my = e.clientY; hasPointer = true;
+    mx = e.clientX; my = e.clientY; want = 1;
     tx = mx; ty = my;
     if (fine && !reduced) { glow.style.opacity = ".85"; if (!gaf) { gx = tx; gy = ty; glide(); } }
   }, { passive: true });
-  addEventListener("pointerleave", () => { hasPointer = false; glow.style.opacity = "0"; }, { passive: true });
+  addEventListener("pointerleave", () => { want = 0; glow.style.opacity = "0"; }, { passive: true });
   addEventListener("pointerdown", e => {
-    rings.push({ x: e.clientX, y: e.clientY, r: 0 });
-    if (rings.length > 4) rings.shift();
+    shocks.push({ x: e.clientX, y: e.clientY, r: 0, amp: 7 });
+    if (shocks.length > 3) shocks.shift();
   }, { passive: true });
 
-  addEventListener("resize", () => { size(); ctx.clearRect(0, 0, w, h); }, { passive: true });
+  addEventListener("resize", () => { size(); if (reduced) still(); }, { passive: true });
   document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
 
-  theme(); size(); start();
+  theme(); size();
+  if (reduced) still(); else start();
 })();
 </script>
 </body>
