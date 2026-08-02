@@ -1,121 +1,724 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rahul — Software Engineer</title>
+<meta name="description" content="Software engineer in Hyderabad. Five years at Microsoft, Amazon and Lowe's building support, risk and supply-chain systems — plus sixteen side products shipped end to end." />
+<meta name="author" content="Rahul" />
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#07080c" />
+<link rel="canonical" href="https://rahulatrkm.github.io/" />
+<meta property="og:title" content="Rahul — Software Engineer" />
+<meta property="og:description" content="Five years at Microsoft, Amazon and Lowe's. Sixteen side products, all free and open source." />
+<meta property="og:type" content="profile" />
+<meta property="og:url" content="https://rahulatrkm.github.io/" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23090a0f'/><path d='M11 23V9h5a4 4 0 010 8h-5l6 6' stroke='%237c8cff' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Rahul",
+  "jobTitle": "Software Engineer II",
+  "worksFor": { "@type": "Organization", "name": "Microsoft" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Hyderabad", "addressCountry": "IN" },
+  "url": "https://rahulatrkm.github.io/",
+  "email": "mailto:rahulatrkm@gmail.com",
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Visvesvaraya National Institute of Technology, Nagpur" },
+  "knowsAbout": ["Distributed systems", "Java", "Python", "Spring Boot", "Kafka", "Azure", "AWS"],
+  "sameAs": ["https://github.com/rahulatrkm", "https://www.linkedin.com/in/rahuldevelops/"]
+}
+</script>
+<style>
+  /* ============ tokens ============ */
+  :root{
+    --bg:#07080c; --bg-2:#0b0d13;
+    --surface:rgba(255,255,255,.028); --surface-2:rgba(255,255,255,.055);
+    --line:rgba(255,255,255,.085); --line-2:rgba(255,255,255,.16);
+    --text:#eef0f6; --text-2:#a2a9bb; --text-3:#6f7789;
+    --a1:#7c8cff; --a2:#4fd1c5; --a3:#f4a6c0;
+    --glow:rgba(124,140,255,.5);
+    --dot:150,163,200;
+    --radius:16px;
+  }
+  html[data-theme="light"]{
+    --bg:#fbfbfd; --bg-2:#f1f2f8;
+    --surface:rgba(10,12,20,.022); --surface-2:rgba(10,12,20,.05);
+    --line:rgba(10,12,20,.1); --line-2:rgba(10,12,20,.2);
+    --text:#0f1220; --text-2:#4a5163; --text-3:#798194;
+    --a1:#4b57d6; --a2:#0d9488; --a3:#c2557f;
+    --glow:rgba(75,87,214,.32);
+    --dot:80,95,140;
+  }
 
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" integrity="sha384-WskhaSGFgHYWDcbwN70/dfYBj47jz9qbsMId/iRN3ewGhXQFZCSftd1LZCfmhktB"
-        crossorigin="anonymous">
+  *,*::before,*::after{box-sizing:border-box; margin:0; padding:0}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:88px}
+  body{
+    background:var(--bg); color:var(--text); overflow-x:hidden;
+    font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",sans-serif;
+    font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    transition:background .45s ease, color .45s ease;
+  }
+  a{color:inherit; text-decoration:none}
+  :focus-visible{outline:2px solid var(--a1); outline-offset:3px; border-radius:6px}
+  ::selection{background:var(--a1); color:#fff}
+  .sr{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+  .skip{position:fixed; left:-9999px; top:0; background:var(--a1); color:#fff; padding:12px 18px; z-index:99; border-radius:0 0 10px 0}
+  .skip:focus{left:0}
 
-    <!-- Linked CSS -->
-    <link rel="stylesheet" href="css/styles.css" />
+  /* ============ animated backdrop ============ */
+  #veil{position:fixed; inset:0; z-index:-3; background:radial-gradient(120% 90% at 50% -10%, var(--bg-2), var(--bg) 62%)}
+  .aurora{position:fixed; inset:-25%; z-index:-2; pointer-events:none; filter:blur(90px); opacity:.5}
+  html[data-theme="light"] .aurora{opacity:.3}
+  .aurora i{position:absolute; display:block; border-radius:50%; mix-blend-mode:screen}
+  html[data-theme="light"] .aurora i{mix-blend-mode:multiply}
+  .aurora i:nth-child(1){width:46vw; height:46vw; left:2%;  top:4%;   background:var(--a1); animation:drift1 26s ease-in-out infinite}
+  .aurora i:nth-child(2){width:38vw; height:38vw; right:4%; top:16%;  background:var(--a2); animation:drift2 32s ease-in-out infinite}
+  .aurora i:nth-child(3){width:34vw; height:34vw; left:32%; bottom:2%; background:var(--a3); animation:drift3 38s ease-in-out infinite}
+  @keyframes drift1{50%{transform:translate3d(14vw,10vh,0) scale(1.18)}}
+  @keyframes drift2{50%{transform:translate3d(-12vw,14vh,0) scale(.85)}}
+  @keyframes drift3{50%{transform:translate3d(10vw,-12vh,0) scale(1.12)}}
+  #dots{position:fixed; inset:0; z-index:-1; pointer-events:none}
 
-    <!-- Icon for the page in the title -->
-    <link rel="icon" href="https://thumbs.dreamstime.com/b/fuente-g%C3%B3tica-adornada-del-estilo-letra-r-38517929.jpg">
-    <title>Portfolio</title>
+  /* ============ chrome ============ */
+  #bar{position:fixed; top:0; left:0; height:2px; z-index:60; width:0;
+       background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3))}
+  .nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(14px) saturate(150%); -webkit-backdrop-filter:blur(14px) saturate(150%);
+    background:color-mix(in srgb, var(--bg) 70%, transparent);
+    border-bottom:1px solid transparent; transition:border-color .3s;
+  }
+  .nav.stuck{border-bottom-color:var(--line)}
+  .nav .inner{max-width:1080px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; gap:18px}
+  .mark{display:inline-flex; align-items:center; gap:9px; font-weight:640; letter-spacing:-.02em}
+  .mark .orb{
+    width:26px; height:26px; border-radius:8px; display:grid; place-items:center; font-size:13px; color:#fff;
+    background:linear-gradient(135deg,var(--a1),var(--a2)); box-shadow:0 0 18px -4px var(--glow);
+  }
+  .nav ul{display:flex; gap:2px; list-style:none; margin-left:auto}
+  .nav ul a{
+    display:block; font-size:13.5px; font-weight:520; color:var(--text-3);
+    padding:7px 12px; border-radius:9px; transition:color .18s, background .18s;
+  }
+  .nav ul a:hover,.nav ul a.on{color:var(--text); background:var(--surface-2)}
+  .toggle{
+    margin-left:6px; width:36px; height:36px; border-radius:11px; cursor:pointer; flex:0 0 auto;
+    border:1px solid var(--line); background:var(--surface); color:var(--text-2);
+    display:grid; place-items:center; transition:.25s;
+  }
+  .toggle:hover{color:var(--text); border-color:var(--line-2); transform:rotate(-20deg)}
+  .toggle svg{width:16px; height:16px}
+  html[data-theme="light"] .moon{display:none}
+  html:not([data-theme="light"]) .sun{display:none}
+  @media(max-width:760px){ .nav ul{display:none} .nav .inner{padding:12px 20px} }
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px}
+
+  /* ============ hero ============ */
+  .hero{min-height:clamp(540px,84vh,860px); display:flex; flex-direction:column; justify-content:center; padding:36px 0 40px}
+  .badge{
+    display:inline-flex; align-items:center; gap:9px; align-self:flex-start;
+    font-size:12.5px; font-weight:540; color:var(--text-2);
+    border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:6px 14px 6px 11px;
+  }
+  .ping{position:relative; width:7px; height:7px; border-radius:50%; background:var(--a2); flex:0 0 auto}
+  .ping::after{content:""; position:absolute; inset:0; border-radius:50%; background:var(--a2); animation:ping 2.4s cubic-bezier(0,0,.2,1) infinite}
+  @keyframes ping{0%{transform:scale(1); opacity:.8} 80%,100%{transform:scale(3.2); opacity:0}}
+
+  .hero h1{
+    margin-top:22px; font-size:clamp(3.25rem,11vw,7rem); line-height:.92; font-weight:700; letter-spacing:-.045em;
+    background:linear-gradient(120deg,var(--text) 18%, var(--a1) 55%, var(--a2) 88%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    background-size:220% 100%; animation:sheen 9s ease-in-out infinite;
+  }
+  @keyframes sheen{50%{background-position:100% 0}}
+  .typed{margin-top:14px; font-size:clamp(1.15rem,3.4vw,1.85rem); font-weight:560; letter-spacing:-.02em; color:var(--text-2); min-height:1.5em}
+  .typed b{color:var(--text); font-weight:640}
+  .caret{display:inline-block; width:2px; height:1em; background:var(--a1); vertical-align:-.14em; margin-left:3px; animation:blink 1.05s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero .lede{margin-top:22px; max-width:58ch; font-size:clamp(1rem,1.5vw,1.11rem); color:var(--text-2)}
+
+  .cta{display:flex; flex-wrap:wrap; gap:11px; margin-top:32px; align-items:center}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; font-size:14.5px; font-weight:560;
+    padding:11px 19px; border-radius:12px; border:1px solid var(--line); background:var(--surface);
+    color:var(--text-2); transition:color .2s, border-color .2s, transform .2s, box-shadow .2s, background .2s;
+  }
+  .btn:hover{color:var(--text); border-color:var(--line-2); transform:translateY(-2px); background:var(--surface-2)}
+  .btn svg{width:16px; height:16px; flex:0 0 auto}
+  .btn.solid{color:#fff; border-color:transparent; background:linear-gradient(120deg,var(--a1),var(--a2)); box-shadow:0 10px 30px -12px var(--glow)}
+  .btn.solid:hover{color:#fff; box-shadow:0 16px 38px -12px var(--glow)}
+  .btn.icon{padding:11px 13px}
+  .scrollcue{margin-top:48px; display:inline-flex; align-items:center; gap:11px; font-size:11.5px; color:var(--text-3); letter-spacing:.14em; text-transform:uppercase; align-self:flex-start}
+  .scrollcue span{display:block; width:1px; height:34px; background:var(--line-2); position:relative; overflow:hidden}
+  .scrollcue span::after{content:""; position:absolute; inset:0; background:var(--a1); animation:trickle 2.2s ease-in-out infinite}
+  @keyframes trickle{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+
+  /* ============ stats ============ */
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px}
+  .stat{border:1px solid var(--line); background:var(--surface); border-radius:var(--radius); padding:20px; position:relative; overflow:hidden}
+  .stat::after{content:""; position:absolute; left:0; right:0; top:0; height:1px; background:linear-gradient(90deg,transparent,var(--a1),transparent); opacity:.55}
+  .stat b{display:block; font-size:clamp(1.55rem,3.4vw,2.05rem); font-weight:680; letter-spacing:-.03em; font-variant-numeric:tabular-nums; line-height:1.1}
+  .stat span{display:block; margin-top:6px; font-size:12.5px; color:var(--text-3); line-height:1.5}
+
+  /* ============ sections ============ */
+  section{padding:96px 0 0; scroll-margin-top:84px}
+  .head{display:flex; align-items:baseline; gap:16px; margin-bottom:36px}
+  .head h2{font-size:clamp(1.55rem,3.6vw,2.1rem); font-weight:660; letter-spacing:-.032em; white-space:nowrap}
+  .head .rule{flex:1; height:1px; background:linear-gradient(90deg,var(--line-2),transparent)}
+  .head .n{font-size:12px; font-weight:620; color:var(--a1); letter-spacing:.1em; font-variant-numeric:tabular-nums}
+
+  /* ============ experience ============ */
+  .xp{display:grid; grid-template-columns:225px 1fr; gap:36px; align-items:start}
+  .tabs{display:flex; flex-direction:column; gap:4px; border-left:1px solid var(--line)}
+  .tab{
+    position:relative; text-align:left; font:inherit; font-size:14.5px; font-weight:540; cursor:pointer;
+    background:none; border:0; color:var(--text-3); padding:13px 16px; border-radius:0 10px 10px 0;
+    transition:color .2s, background .2s;
+  }
+  .tab::before{content:""; position:absolute; left:-1px; top:8px; bottom:8px; width:2px; background:var(--a1);
+    border-radius:2px; transform:scaleY(0); transition:transform .3s cubic-bezier(.4,1.4,.5,1)}
+  .tab:hover{color:var(--text-2); background:var(--surface)}
+  .tab[aria-selected="true"]{color:var(--text); background:var(--surface)}
+  .tab[aria-selected="true"]::before{transform:scaleY(1)}
+  .tab small{display:block; font-size:11.5px; color:var(--text-3); font-weight:450; margin-top:1px; font-variant-numeric:tabular-nums}
+
+  .panel[hidden]{display:none}
+  .panel{animation:fadein .42s ease both}
+  @keyframes fadein{from{opacity:0; transform:translateY(10px)}}
+  .panel h3{font-size:1.2rem; font-weight:640; letter-spacing:-.02em}
+  .panel h3 em{font-style:normal; color:var(--a1)}
+  .panel .where{margin-top:4px; font-size:13.5px; color:var(--text-3)}
+  .panel ul{list-style:none; margin-top:20px; display:grid; gap:13px}
+  .panel li{position:relative; padding-left:27px; font-size:15px; color:var(--text-2)}
+  .panel li svg{position:absolute; left:0; top:.44em; width:15px; height:15px; color:var(--a2)}
+  .panel li strong{color:var(--text); font-weight:600}
+  @media(max-width:760px){
+    .xp{grid-template-columns:1fr; gap:22px}
+    .tabs{flex-direction:row; overflow-x:auto; border-left:0; border-bottom:1px solid var(--line); gap:2px; scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{white-space:nowrap; border-radius:10px 10px 0 0; padding:11px 15px}
+    .tab::before{left:8px; right:8px; top:auto; bottom:-1px; width:auto; height:2px; transform:scaleX(0)}
+    .tab[aria-selected="true"]::before{transform:scaleX(1)}
+  }
+
+  /* ============ work cards ============ */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:14px; list-style:none}
+  .card{
+    position:relative; display:flex; flex-direction:column; gap:10px; isolation:isolate;
+    border:1px solid var(--line); background:var(--surface); border-radius:var(--radius);
+    padding:22px; transition:border-color .25s, transform .25s, box-shadow .25s;
+  }
+  .card::before{
+    content:""; position:absolute; inset:0; border-radius:var(--radius); z-index:-1; opacity:0; transition:opacity .3s;
+    background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%), color-mix(in srgb, var(--a1) 20%, transparent), transparent 70%);
+  }
+  .card:hover{transform:translateY(-4px); border-color:var(--line-2); box-shadow:0 22px 46px -28px rgba(0,0,0,.8)}
+  .card:hover::before{opacity:1}
+  .card:focus-within{border-color:var(--a1)}
+  .card .ico{width:38px; height:38px; border-radius:11px; display:grid; place-items:center; color:var(--a1); border:1px solid var(--line); background:var(--surface-2)}
+  .card .ico svg{width:18px; height:18px}
+  .card h3{font-size:1rem; font-weight:630; letter-spacing:-.015em; display:flex; align-items:center; gap:7px}
+  .card h3 a::after{content:""; position:absolute; inset:0; border-radius:var(--radius)}
+  .card .arrow{width:13px; height:13px; color:var(--text-3); transition:transform .25s, color .25s}
+  .card:hover .arrow{transform:translate(3px,-3px); color:var(--a1)}
+  .card p{font-size:14px; color:var(--text-2); line-height:1.6; flex:1}
+  .card .tag{font-size:11px; font-weight:620; letter-spacing:.07em; text-transform:uppercase; color:var(--text-3)}
+  .more{
+    display:inline-flex; align-items:center; gap:9px; margin-top:26px; font-size:14.5px; font-weight:560;
+    color:var(--text); border-bottom:1px solid var(--line-2); padding-bottom:3px; transition:gap .2s, border-color .2s;
+  }
+  .more:hover{gap:14px; border-bottom-color:var(--a1)}
+  .more svg{width:15px; height:15px; color:var(--a1)}
+
+  /* ============ skills ============ */
+  .skills{display:grid; gap:24px}
+  .srow{display:grid; grid-template-columns:150px 1fr; gap:16px; align-items:start}
+  .srow dt{font-size:12px; font-weight:620; letter-spacing:.08em; text-transform:uppercase; color:var(--text-3); padding-top:7px}
+  .srow dd{display:flex; flex-wrap:wrap; gap:8px}
+  .pill{
+    font-size:13.5px; font-weight:520; color:var(--text-2); cursor:default;
+    border:1px solid var(--line); background:var(--surface); border-radius:9px; padding:6px 13px;
+    transition:color .2s, border-color .2s, transform .2s, background .2s;
+  }
+  .pill:hover{color:var(--text); border-color:var(--a1); transform:translateY(-2px); background:var(--surface-2)}
+  @media(max-width:620px){ .srow{grid-template-columns:1fr; gap:9px} .srow dt{padding-top:0} }
+
+  /* ============ timeline ============ */
+  .tl{position:relative; padding-left:28px; list-style:none}
+  .tl::before{content:""; position:absolute; left:5px; top:8px; bottom:8px; width:1px; background:linear-gradient(var(--a1),var(--line),transparent)}
+  .tl li{position:relative; padding-bottom:30px}
+  .tl li:last-child{padding-bottom:0}
+  .tl li::before{content:""; position:absolute; left:-27px; top:9px; width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--a1); box-shadow:0 0 0 4px color-mix(in srgb, var(--a1) 12%, transparent)}
+  .tl .when{font-size:11.5px; font-weight:620; letter-spacing:.08em; text-transform:uppercase; color:var(--a1); font-variant-numeric:tabular-nums}
+  .tl h3{font-size:1.02rem; font-weight:620; margin-top:3px; letter-spacing:-.015em}
+  .tl p:last-child{font-size:14.25px; color:var(--text-2); max-width:64ch; margin-top:3px}
+  .tl a{color:var(--text); border-bottom:1px solid var(--line-2)}
+  .tl a:hover{border-bottom-color:var(--a1)}
+
+  /* ============ contact ============ */
+  .contact{
+    border:1px solid var(--line); border-radius:22px; padding:clamp(32px,5vw,60px);
+    background:var(--surface); position:relative; overflow:hidden; text-align:center;
+  }
+  .contact::before{content:""; position:absolute; inset:-70% 22% auto; height:240px; filter:blur(70px); opacity:.4;
+    background:radial-gradient(closest-side,var(--a1),transparent)}
+  .contact h2{font-size:clamp(1.7rem,4.4vw,2.5rem); font-weight:670; letter-spacing:-.035em}
+  .contact p{margin:14px auto 0; max-width:48ch; color:var(--text-2)}
+  .contact .cta{justify-content:center; margin-top:28px}
+
+  footer{margin-top:80px; padding:26px 0 60px; border-top:1px solid var(--line);
+         color:var(--text-3); font-size:13px; display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between}
+
+  /* ============ reveal ============ */
+  .rv{opacity:0; transform:translateY(22px); transition:opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1)}
+  .rv.in{opacity:1; transform:none}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important; transition:none!important}
+    .rv{opacity:1; transform:none}
+  }
+</style>
 </head>
-
 <body>
-    <!-- Main box -->
-    <div class="container">
-        <!-- header -->
-        <header class="row heading">
-            <div class="col name">
-                <h1>Rahul</h1>
-                <h4>Software Engineer</h4>
-            </div>
-        </header>
+<a class="skip" href="#work">Skip to work</a>
 
-        <!-- Breaking line -->
-        <hr>
-        <div class="quote">
-            <img src="img/quote1.jpg" alt="Quoted by Maya Angelou" />
-        </div>
+<div id="veil"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="dots" aria-hidden="true"></canvas>
+<div id="bar"></div>
 
-        <!-- Works section -->
-        <h2>Featured Work</h2>
-        <div class="row">
-            <div class="col-12 col-md-6 card-width">
-                <!-- Pixel Art Maker Project -->
-                <div class="card text-center text-white bg-dark mb-3">
-                    <img src="img/PixelArtMaker.PNG" alt="pixelArtProject" class="project">
-                    <div class="card-body">
-                        <h5 class="card-title">Pixel Art Maker</h5>
-                        <a href="https://github.com/rahulatrkm/Google-India-Challenge-Scholarship-Front-End-Web-Development/blob/master/index.html"
-                            class="btn btn-primary">github</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-12 col-md-6 card-width">
-                <!-- MockUp to Article Project -->
-                <div class="card text-center text-white bg-dark mb-3">
-                    <img src="img/MockupToArticle.PNG" alt="mockUpToArticle" class="project">
-                    <div class="card-body">
-                        <h5 class="card-title">Mockup to Article</h5>
-                        <a href="https://github.com/rahulatrkm/Front-End-Web-Development-Nanodegree/tree/master/mockup-to-article/mockup-to-article"
-                            class="btn btn-primary">github</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-12 col-md-6 card-width">
-                <!-- Animal Trading card Project -->
-                <div class="card text-center text-white bg-dark mb-3">
-                    <img src="img/card.PNG" alt="Animal Trading Card" class="project">
-                    <div class="card-body">
-                        <h5 class="card-title">Animal Trading Card</h5>
-                        <a href="https://github.com/rahulatrkm/Front-End-Web-Development-Nanodegree/tree/master/fend-animal-trading-cards-master/fend-animal-trading-cards-master"
-                            class="btn btn-primary">github</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-12 col-md-6 card-width">
-                <!-- Single Phase Inverter Project -->
-                <div class="card text-center text-white bg-dark mb-3">
-                    <img src="img/Inverter.PNG" alt="Inverter" class="project">
-                    <div class="card-body">
-                        <h5 class="card-title">Single Phase Inverter</h5>
-                        <a href="http://www.ivlabs.in/single-phase-inverter.html" class="btn btn-primary">url</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+<header class="nav" id="nav">
+  <div class="inner">
+    <a class="mark" href="#top"><span class="orb" aria-hidden="true">R</span> Rahul</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#story">Story</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="toggle" id="theme" type="button" aria-label="Switch colour theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
 
-        <!-- Footer section for the accounts -->
-        <footer class="footer logo">
-            <a href="https://github.com/rahulatrkm">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="3em" height="3em">
-                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-                    />
-                </svg>
-            </a>
-            <a href="https://www.facebook.com/rahulgolu5496">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="3em" height="3em">
-                    <path d="M22.676 0H1.324C.593 0 0 .593 0 1.324v21.352C0 23.408.593 24 1.324 24h11.494v-9.294H9.689v-3.621h3.129V8.41c0-3.099 1.894-4.785 4.659-4.785 1.325 0 2.464.097 2.796.141v3.24h-1.921c-1.5 0-1.792.721-1.792 1.771v2.311h3.584l-.465 3.63H16.56V24h6.115c.733 0 1.325-.592 1.325-1.324V1.324C24 .593 23.408 0 22.676 0"
-                        fill="#3b5998" />
-                </svg>
-            </a>
-            <a href="https://twitter.com/Rahul86692302">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="3em" height="3em">
-                    <path d="M23.954 4.569c-.885.389-1.83.654-2.825.775 1.014-.611 1.794-1.574 2.163-2.723-.951.555-2.005.959-3.127 1.184-.896-.959-2.173-1.559-3.591-1.559-2.717 0-4.92 2.203-4.92 4.917 0 .39.045.765.127 1.124C7.691 8.094 4.066 6.13 1.64 3.161c-.427.722-.666 1.561-.666 2.475 0 1.71.87 3.213 2.188 4.096-.807-.026-1.566-.248-2.228-.616v.061c0 2.385 1.693 4.374 3.946 4.827-.413.111-.849.171-1.296.171-.314 0-.615-.03-.916-.086.631 1.953 2.445 3.377 4.604 3.417-1.68 1.319-3.809 2.105-6.102 2.105-.39 0-.779-.023-1.17-.067 2.189 1.394 4.768 2.209 7.557 2.209 9.054 0 13.999-7.496 13.999-13.986 0-.209 0-.42-.015-.63.961-.689 1.8-1.56 2.46-2.548l-.047-.02z"
-                        fill="#00aced" />
-                </svg>
-            </a>
-            <a href="https://www.linkedin.com/in/rahul-34b653141/">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="3em" height="3em">
-                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-                        fill="#0077B5" />
-                </svg>
-            </a>
-        </footer>
+<div class="wrap" id="top">
 
-        <!-- copyright -->
-        <div class="grid copyright">
-            <p>© 2018 Rahul</p>
-        </div>
+  <section class="hero">
+    <p class="badge"><span class="ping" aria-hidden="true"></span> Hyderabad, India — open to interesting problems</p>
+    <h1>Rahul</h1>
+    <p class="typed"><b>I build</b> <span id="rot"></span><span class="caret" aria-hidden="true"></span></p>
+    <p class="sr">I build support that actually helps, systems that catch fraud quietly, and small tools that are properly finished.</p>
+    <p class="lede">
+      Software Engineer II at Microsoft. Five years turning support, risk and supply-chain
+      systems into things people can actually use — plus sixteen side products shipped end
+      to end, from idea to live URL. I like problems where success is a number that moves.
+    </p>
+    <div class="cta">
+      <a class="btn solid" href="#work">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        See the work
+      </a>
+      <a class="btn" href="mailto:rahulatrkm@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.6 6.8l8.4 5.9 8.4-5.9"/></svg>
+        Say hello
+      </a>
+      <a class="btn icon" href="https://www.linkedin.com/in/rahuldevelops/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+      </a>
+      <a class="btn icon" href="https://github.com/rahulatrkm" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      </a>
     </div>
-</body>
+    <p class="scrollcue" aria-hidden="true">Scroll <span></span></p>
+  </section>
 
+  <dl class="stats rv">
+    <div class="stat"><b data-to="5" data-suffix="+">0</b><span>years shipping production software</span></div>
+    <div class="stat"><b data-to="84" data-prefix="$" data-suffix="M">0</b><span>projected revenue impact at Microsoft</span></div>
+    <div class="stat"><b data-to="2" data-suffix="×">0</b><span>click-through on contextual self-help</span></div>
+    <div class="stat"><b data-to="16">0</b><span>side products live, free and open source</span></div>
+  </dl>
+
+  <main>
+
+    <section id="work">
+      <div class="head rv"><span class="n">01</span><h2>Things I've shipped</h2><span class="rule"></span></div>
+      <ul class="grid rv" id="cards">
+        <li class="card">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></span>
+          <h3><a href="https://rahulatrkm.github.io/rehearsal/" target="_blank" rel="noopener">Rehearsal<span class="sr"> — open in a new tab</span></a><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></h3>
+          <p>A mock interview that talks back. Speak your answers, get scored every turn, face the follow-up you were hoping to avoid.</p>
+          <span class="tag">AI · Careers</span>
+        </li>
+        <li class="card">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+          <h3><a href="https://rahulatrkm.github.io/resumefit/" target="_blank" rel="noopener">ResumeFit<span class="sr"> — open in a new tab</span></a><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></h3>
+          <p>Will your CV survive the filter? An honest match score, the keywords you are missing, and sharper rewrites of your bullets.</p>
+          <span class="tag">AI · Careers</span>
+        </li>
+        <li class="card">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6z"/><path d="M9.5 12.5l1.8 1.8 3.5-3.6"/></svg></span>
+          <h3><a href="https://clauseclear.onrender.com" target="_blank" rel="noopener">ClauseClear<span class="sr"> — open in a new tab</span></a><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></h3>
+          <p>Paste a contract, lease or offer letter. Get the risky clauses in plain English — what is missing and what to push back on.</p>
+          <span class="tag">AI · Legal</span>
+        </li>
+        <li class="card">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg></span>
+          <h3><a href="https://ogcheck.onrender.com" target="_blank" rel="noopener">OGCheck<span class="sr"> — open in a new tab</span></a><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></h3>
+          <p>Link previews, robots.txt and sitemap validated in one request — with proof the preview image really loads. API, CLI and CI action.</p>
+          <span class="tag">Developer tool</span>
+        </li>
+        <li class="card">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          <h3><a href="https://rahulatrkm.github.io/lifeline/" target="_blank" rel="noopener">Lifeline<span class="sr"> — open in a new tab</span></a><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></h3>
+          <p>Choking, CPR, bleeding, stroke — calm first-aid steps that work with no internet, because emergencies do not wait for signal.</p>
+          <span class="tag">Everyday · Health</span>
+        </li>
+        <li class="card">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3l2 5v10a2 2 0 01-2 2H9a2 2 0 01-2-2V11l2-5z"/><path d="M7.5 13h9"/></svg></span>
+          <h3><a href="https://rahulatrkm.github.io/milkbook/" target="_blank" rel="noopener">Milkbook<span class="sr"> — open in a new tab</span></a><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></h3>
+          <p>A daily delivery register: one tap a day, an exact monthly bill for your vendor, and family sync by code.</p>
+          <span class="tag">Everyday · Home</span>
+        </li>
+      </ul>
+      <a class="more rv" href="https://rahulatrkm.github.io/portfolio/">
+        All sixteen — apps, developer tools and games
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </section>
+
+    <section id="experience">
+      <div class="head rv"><span class="n">02</span><h2>Where I've done it</h2><span class="rule"></span></div>
+      <div class="xp rv">
+        <div class="tabs" role="tablist" aria-label="Employers">
+          <button class="tab" role="tab" id="t-ms" aria-controls="p-ms" aria-selected="true" tabindex="0">Microsoft<small>2023 — Present</small></button>
+          <button class="tab" role="tab" id="t-az" aria-controls="p-az" aria-selected="false" tabindex="-1">Amazon<small>2021 — 2022</small></button>
+          <button class="tab" role="tab" id="t-lo" aria-controls="p-lo" aria-selected="false" tabindex="-1">Lowe's<small>2020 — 2021</small></button>
+        </div>
+
+        <div>
+          <div class="panel" role="tabpanel" id="p-ms" aria-labelledby="t-ms" tabindex="0">
+            <h3>Software Engineer II <em>@ Microsoft</em></h3>
+            <p class="where">Hyderabad · Assist 365 and the Microsoft 365 Admin Center</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Put help where the problem is. Deep-linked, contextual self-help in the Admin Center <strong>doubled click-through</strong> and carries <strong>$84M of projected revenue impact</strong>.</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Led the ChatGPT-powered insights integration, lifting <strong>Self-Help Success from 50% to 57%</strong> — more people solving their own problem, fewer tickets.</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Migrated Geneva actions from Unify to Assist 365 and built the onboarding framework, so new upstream services plug in instead of being wired by hand.</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Owned the <strong>France and Germany</strong> rollouts end to end, data residency and regulatory compliance included.</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Built the Floodgate survey system from scratch inside Assist 365 for large-scale customer feedback.</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Designed clickstream pipelines that capture the whole customer journey, so product decisions run on evidence rather than opinion.</li>
+            </ul>
+          </div>
+
+          <div class="panel" role="tabpanel" id="p-az" aria-labelledby="t-az" tabindex="0" hidden>
+            <h3>Software Development Engineer <em>@ Amazon</em></h3>
+            <p class="where">Bengaluru · Seller risk and abuse prevention</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Built on <strong>COSMOS</strong>, the continuous seller monitoring service — catching fraud and abuse without punishing the sellers doing everything right.</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Chased down every mismatch in MRA testing for the COSMOS unification project and reached a <strong>100% match rate in all regions</strong>.</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Adapted OTFV2 to improve self-service and cut operational load once OTFV1 was deprecated.</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Planned and coached a summer intern's project from empty repo to shipped.</li>
+            </ul>
+          </div>
+
+          <div class="panel" role="tabpanel" id="p-lo" aria-labelledby="t-lo" tabindex="0" hidden>
+            <h3>Software Engineer <em>@ Lowe's</em></h3>
+            <p class="where">Bengaluru · Supply chain</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Built the <strong>ASN Service</strong> in Spring Boot — inbound visibility of advance shipping notices from many sources, improving inventory accuracy and labour planning.</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Wrote the end-to-end automated testing framework the service still leans on.</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Integrated ATP (Available to Promise) and SOS (Special Order Service) notices into customer workflows.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="head rv"><span class="n">03</span><h2>What I reach for</h2><span class="rule"></span></div>
+      <dl class="skills rv">
+        <div class="srow">
+          <dt>Languages</dt>
+          <dd><span class="pill">Java</span><span class="pill">Python</span><span class="pill">JavaScript</span><span class="pill">C</span><span class="pill">SQL</span><span class="pill">HTML &amp; CSS</span></dd>
+        </div>
+        <div class="srow">
+          <dt>Frameworks</dt>
+          <dd><span class="pill">Spring Boot</span><span class="pill">React</span><span class="pill">Flask</span><span class="pill">PyTorch</span></dd>
+        </div>
+        <div class="srow">
+          <dt>Platform</dt>
+          <dd><span class="pill">Azure</span><span class="pill">AWS</span><span class="pill">Kafka</span><span class="pill">REST APIs</span><span class="pill">Git</span><span class="pill">CI/CD</span></dd>
+        </div>
+        <div class="srow">
+          <dt>Practice</dt>
+          <dd><span class="pill">Clickstream analytics</span><span class="pill">Data residency &amp; compliance</span><span class="pill">Test automation</span><span class="pill">Mentoring</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="story">
+      <div class="head rv"><span class="n">04</span><h2>How I got here</h2><span class="rule"></span></div>
+      <ul class="tl rv">
+        <li>
+          <p class="when">2023 — Present</p>
+          <h3>Microsoft, Hyderabad</h3>
+          <p>Self-help and support platforms used by Microsoft 365 admins worldwide.</p>
+        </li>
+        <li>
+          <p class="when">2021 — 2022</p>
+          <h3>Amazon, Bengaluru</h3>
+          <p>Seller monitoring and abuse prevention at marketplace scale.</p>
+        </li>
+        <li>
+          <p class="when">2020 — 2021</p>
+          <h3>Lowe's, Bengaluru</h3>
+          <p>Supply-chain services for inbound shipments across stores.</p>
+        </li>
+        <li>
+          <p class="when">February 2020</p>
+          <h3>Published — Eye Gaze Tracking and Blinking Detection</h3>
+          <p>Accepted at the International Conference on Advances in Systems, Control and Computing (AISCC-2020).</p>
+        </li>
+        <li>
+          <p class="when">2016 — 2020</p>
+          <h3>B.Tech, Electronics &amp; Communication — VNIT Nagpur</h3>
+          <p>Mentored <a href="http://www.ivlabs.in/" target="_blank" rel="noopener">IvLabs</a> summer projects on anti-theft devices and self-balancing platforms.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <div class="contact rv">
+        <h2>Got something worth building?</h2>
+        <p>Roles, collaborations, or an argument about why your product's support flow is broken — all welcome. I read everything.</p>
+        <div class="cta">
+          <a class="btn solid" href="mailto:rahulatrkm@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.6 6.8l8.4 5.9 8.4-5.9"/></svg>
+            rahulatrkm@gmail.com
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/rahuldevelops/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn" href="https://github.com/rahulatrkm" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>© <span id="yr">2026</span> Rahul — Hyderabad, India</span>
+    <span>One hand-written file. No framework, no tracking, no cookies.</span>
+  </footer>
+</div>
+
+<script>
+"use strict";
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const root = document.documentElement;
+
+/* ---------- theme ---------- */
+let stored = null;
+try { stored = localStorage.getItem("theme"); } catch (e) {}
+if (stored) root.dataset.theme = stored;
+document.getElementById("theme").addEventListener("click", () => {
+  const next = root.dataset.theme === "light" ? "dark" : "light";
+  root.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch (e) {}
+  document.querySelector('meta[name="theme-color"]').content = next === "light" ? "#fbfbfd" : "#07080c";
+  window.repaintDots && window.repaintDots();
+});
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* ---------- scroll progress and sticky nav ---------- */
+const bar = document.getElementById("bar");
+const nav = document.getElementById("nav");
+let ticking = false;
+addEventListener("scroll", () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+    nav.classList.toggle("stuck", scrollY > 8);
+    ticking = false;
+  });
+}, { passive: true });
+
+/* ---------- active nav link ---------- */
+const links = [...document.querySelectorAll(".nav ul a")];
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("main section").forEach(s => spy.observe(s));
+
+/* ---------- reveal on scroll ---------- */
+const rv = document.querySelectorAll(".rv");
+if (reduced) {
+  rv.forEach(el => el.classList.add("in"));
+} else {
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach((e, i) => {
+      if (!e.isIntersecting) return;
+      setTimeout(() => e.target.classList.add("in"), i * 70);
+      obs.unobserve(e.target);
+    });
+  }, { rootMargin: "0px 0px -12% 0px" });
+  rv.forEach(el => io.observe(el));
+}
+
+/* ---------- typed rotator ---------- */
+const PHRASES = [
+  "support that actually helps.",
+  "systems that catch fraud quietly.",
+  "small tools, properly finished.",
+  "things people keep coming back to.",
+];
+const rot = document.getElementById("rot");
+if (reduced) {
+  rot.textContent = PHRASES[0];
+} else {
+  let p = 0, i = 0, deleting = false;
+  (function tick() {
+    const word = PHRASES[p];
+    i += deleting ? -1 : 1;
+    rot.textContent = word.slice(0, i);
+    let wait = deleting ? 32 : 62;
+    if (!deleting && i === word.length) { wait = 2200; deleting = true; }
+    else if (deleting && i === 0) { deleting = false; p = (p + 1) % PHRASES.length; wait = 300; }
+    setTimeout(tick, wait);
+  })();
+}
+
+/* ---------- count-up stats ---------- */
+const nums = [...document.querySelectorAll(".stat b")];
+const label = (el, v) => (el.dataset.prefix || "") + v + (el.dataset.suffix || "");
+if (reduced) {
+  nums.forEach(el => { el.textContent = label(el, el.dataset.to); });
+} else {
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target, to = +el.dataset.to, t0 = performance.now();
+      (function step(now) {
+        const k = Math.min(1, (now - t0) / 1100);
+        el.textContent = label(el, Math.round(to * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) requestAnimationFrame(step);
+      })(t0);
+      obs.unobserve(el);
+    });
+  }, { threshold: .6 });
+  nums.forEach(el => io.observe(el));
+}
+
+/* ---------- experience tabs ---------- */
+const tabs = [...document.querySelectorAll(".tab")];
+function select(tab) {
+  tabs.forEach(t => {
+    const on = t === tab;
+    t.setAttribute("aria-selected", on ? "true" : "false");
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+}
+tabs.forEach(t => t.addEventListener("click", () => select(t)));
+document.querySelector(".tabs").addEventListener("keydown", e => {
+  const i = tabs.indexOf(document.activeElement);
+  if (i < 0) return;
+  const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+  let n = null;
+  if (step) n = (i + step + tabs.length) % tabs.length;
+  else if (e.key === "Home") n = 0;
+  else if (e.key === "End") n = tabs.length - 1;
+  if (n === null) return;
+  e.preventDefault();
+  tabs[n].focus();
+  select(tabs[n]);
+});
+
+/* ---------- cursor spotlight on cards ---------- */
+document.getElementById("cards").addEventListener("pointermove", e => {
+  const card = e.target.closest(".card");
+  if (!card) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+  card.style.setProperty("--my", (e.clientY - r.top) + "px");
+}, { passive: true });
+
+/* ---------- interactive dot field ----------
+   Purely decorative, so it yields: no animation loop on small screens, when the
+   tab is hidden, or when the visitor has asked for reduced motion. */
+(function () {
+  const cv = document.getElementById("dots");
+  const ctx = cv.getContext("2d");
+  const GAP = 32, REACH = 155;
+  let w = 0, h = 0, cols = 0, rows = 0, mx = -9e9, my = -9e9, t = 0, raf = 0;
+  let rgb = "150,163,200";
+
+  const readColor = () => { rgb = getComputedStyle(root).getPropertyValue("--dot").trim() || rgb; };
+
+  function size() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    cv.style.width = w + "px"; cv.style.height = h + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(w / GAP) + 1;
+    rows = Math.ceil(h / GAP) + 1;
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    for (let x = 0; x < cols; x++) {
+      for (let y = 0; y < rows; y++) {
+        const px = x * GAP, py = y * GAP;
+        const wave = reduced ? 0 : Math.sin((px + py) * .012 + t) * 1.5;
+        const dx = px - mx, dy = py - my;
+        const d = Math.hypot(dx, dy);
+        const near = d < REACH ? 1 - d / REACH : 0;
+        const e = near * near;
+        ctx.beginPath();
+        ctx.arc(px + wave + dx * e * .14, py + wave + dy * e * .14,
+                Math.max(.25, .85 + wave * .16 + e * 2.7), 0, 6.2832);
+        ctx.fillStyle = "rgba(" + rgb + "," + (.15 + e * .6) + ")";
+        ctx.fill();
+      }
+    }
+  }
+
+  const animated = () => !reduced && innerWidth > 760;
+  function loop() { t += .012; draw(); raf = requestAnimationFrame(loop); }
+  function start() { if (!raf && animated()) raf = requestAnimationFrame(loop); }
+  function stop() { cancelAnimationFrame(raf); raf = 0; }
+
+  window.repaintDots = () => { readColor(); draw(); };
+
+  addEventListener("pointermove", e => {
+    mx = e.clientX; my = e.clientY;
+    if (!animated()) draw();
+  }, { passive: true });
+  addEventListener("pointerleave", () => { mx = my = -9e9; if (!animated()) draw(); }, { passive: true });
+  addEventListener("resize", () => { size(); draw(); animated() ? start() : stop(); }, { passive: true });
+  document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+
+  readColor(); size(); draw(); start();
+})();
+</script>
+</body>
 </html>
