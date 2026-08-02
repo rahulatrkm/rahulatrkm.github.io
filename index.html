@@ -7,7 +7,7 @@
 <meta name="description" content="Software engineer in Hyderabad. Five years at Microsoft, Amazon and Lowe's building support, risk and supply-chain systems — plus sixteen side products shipped end to end." />
 <meta name="author" content="Rahul" />
 <meta name="color-scheme" content="dark light" />
-<meta name="theme-color" content="#07080c" />
+<meta name="theme-color" content="#06070b" />
 <link rel="canonical" href="https://rahulatrkm.github.io/" />
 <meta property="og:title" content="Rahul — Software Engineer" />
 <meta property="og:description" content="Five years at Microsoft, Amazon and Lowe's. Sixteen side products, all free and open source." />
@@ -31,25 +31,27 @@
 }
 </script>
 <style>
-  /* ============ tokens ============ */
+  /* ================= tokens ================= */
   :root{
-    --bg:#07080c; --bg-2:#0b0d13;
-    --surface:rgba(255,255,255,.028); --surface-2:rgba(255,255,255,.055);
-    --line:rgba(255,255,255,.085); --line-2:rgba(255,255,255,.16);
-    --text:#eef0f6; --text-2:#a2a9bb; --text-3:#6f7789;
-    --a1:#7c8cff; --a2:#4fd1c5; --a3:#f4a6c0;
+    --bg:#06070b; --bg-2:#0a0c13;
+    --surface:rgba(255,255,255,.03); --surface-2:rgba(255,255,255,.062);
+    --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.17);
+    --text:#eef0f7; --text-2:#a4abbd; --text-3:#71798c;
+    --a1:#7c8cff; --a2:#4fd1c5; --a3:#f6a5c0;
+    --p1:124,140,255; --p2:79,209,197; --p3:246,165,192;
     --glow:rgba(124,140,255,.5);
-    --dot:150,163,200;
+    --trail:.10; --ink:.24;
     --radius:16px;
   }
   html[data-theme="light"]{
-    --bg:#fbfbfd; --bg-2:#f1f2f8;
-    --surface:rgba(10,12,20,.022); --surface-2:rgba(10,12,20,.05);
+    --bg:#fafafc; --bg-2:#eef0f7;
+    --surface:rgba(10,12,20,.024); --surface-2:rgba(10,12,20,.052);
     --line:rgba(10,12,20,.1); --line-2:rgba(10,12,20,.2);
-    --text:#0f1220; --text-2:#4a5163; --text-3:#798194;
+    --text:#0e1120; --text-2:#4a5163; --text-3:#798194;
     --a1:#4b57d6; --a2:#0d9488; --a3:#c2557f;
-    --glow:rgba(75,87,214,.32);
-    --dot:80,95,140;
+    --p1:75,87,214; --p2:13,148,136; --p3:194,85,127;
+    --glow:rgba(75,87,214,.3);
+    --trail:.11; --ink:.36;
   }
 
   *,*::before,*::after{box-sizing:border-box; margin:0; padding:0}
@@ -67,220 +69,261 @@
   .skip{position:fixed; left:-9999px; top:0; background:var(--a1); color:#fff; padding:12px 18px; z-index:99; border-radius:0 0 10px 0}
   .skip:focus{left:0}
 
-  /* ============ animated backdrop ============ */
-  #veil{position:fixed; inset:0; z-index:-3; background:radial-gradient(120% 90% at 50% -10%, var(--bg-2), var(--bg) 62%)}
-  .aurora{position:fixed; inset:-25%; z-index:-2; pointer-events:none; filter:blur(90px); opacity:.5}
-  html[data-theme="light"] .aurora{opacity:.3}
+  /* ================= backdrop ================= */
+  #veil{position:fixed; inset:0; z-index:-4; background:radial-gradient(125% 95% at 50% -12%, var(--bg-2), var(--bg) 62%)}
+  .aurora{position:fixed; inset:-30%; z-index:-3; pointer-events:none; filter:blur(100px); opacity:.42}
+  html[data-theme="light"] .aurora{opacity:.26}
   .aurora i{position:absolute; display:block; border-radius:50%; mix-blend-mode:screen}
   html[data-theme="light"] .aurora i{mix-blend-mode:multiply}
-  .aurora i:nth-child(1){width:46vw; height:46vw; left:2%;  top:4%;   background:var(--a1); animation:drift1 26s ease-in-out infinite}
-  .aurora i:nth-child(2){width:38vw; height:38vw; right:4%; top:16%;  background:var(--a2); animation:drift2 32s ease-in-out infinite}
-  .aurora i:nth-child(3){width:34vw; height:34vw; left:32%; bottom:2%; background:var(--a3); animation:drift3 38s ease-in-out infinite}
-  @keyframes drift1{50%{transform:translate3d(14vw,10vh,0) scale(1.18)}}
-  @keyframes drift2{50%{transform:translate3d(-12vw,14vh,0) scale(.85)}}
-  @keyframes drift3{50%{transform:translate3d(10vw,-12vh,0) scale(1.12)}}
-  #dots{position:fixed; inset:0; z-index:-1; pointer-events:none}
+  .aurora i:nth-child(1){width:48vw; height:48vw; left:1%;  top:2%;   background:var(--a1); animation:d1 30s ease-in-out infinite}
+  .aurora i:nth-child(2){width:40vw; height:40vw; right:3%; top:18%;  background:var(--a2); animation:d2 36s ease-in-out infinite}
+  .aurora i:nth-child(3){width:36vw; height:36vw; left:34%; bottom:0;  background:var(--a3); animation:d3 42s ease-in-out infinite}
+  @keyframes d1{50%{transform:translate3d(15vw,11vh,0) scale(1.2)}}
+  @keyframes d2{50%{transform:translate3d(-13vw,15vh,0) scale(.82)}}
+  @keyframes d3{50%{transform:translate3d(11vw,-13vh,0) scale(1.14)}}
 
-  /* ============ chrome ============ */
+  #flow{position:fixed; inset:0; z-index:-2; pointer-events:none;
+        -webkit-mask-image:radial-gradient(120% 85% at 78% 40%, #000 30%, rgba(0,0,0,.35) 100%);
+        mask-image:radial-gradient(120% 85% at 78% 40%, #000 30%, rgba(0,0,0,.35) 100%)}
+  #grain{
+    position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.028; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  #cursor{
+    position:fixed; top:0; left:0; width:340px; height:340px; margin:-170px 0 0 -170px; z-index:-1;
+    pointer-events:none; opacity:0; transition:opacity .5s;
+    background:radial-gradient(closest-side, var(--glow), transparent 72%);
+    filter:blur(14px);
+  }
+
+  /* ================= chrome ================= */
   #bar{position:fixed; top:0; left:0; height:2px; z-index:60; width:0;
-       background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3))}
+       background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3)); box-shadow:0 0 12px var(--glow)}
   .nav{
     position:sticky; top:0; z-index:50;
-    backdrop-filter:blur(14px) saturate(150%); -webkit-backdrop-filter:blur(14px) saturate(150%);
-    background:color-mix(in srgb, var(--bg) 70%, transparent);
+    backdrop-filter:blur(16px) saturate(150%); -webkit-backdrop-filter:blur(16px) saturate(150%);
+    background:color-mix(in srgb, var(--bg) 68%, transparent);
     border-bottom:1px solid transparent; transition:border-color .3s;
   }
   .nav.stuck{border-bottom-color:var(--line)}
-  .nav .inner{max-width:1080px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; gap:18px}
+  .nav .inner{max-width:1100px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; gap:18px}
   .mark{display:inline-flex; align-items:center; gap:9px; font-weight:640; letter-spacing:-.02em}
   .mark .orb{
-    width:26px; height:26px; border-radius:8px; display:grid; place-items:center; font-size:13px; color:#fff;
-    background:linear-gradient(135deg,var(--a1),var(--a2)); box-shadow:0 0 18px -4px var(--glow);
+    width:27px; height:27px; border-radius:9px; display:grid; place-items:center; font-size:13px; color:#fff;
+    background:linear-gradient(135deg,var(--a1),var(--a2)); box-shadow:0 0 20px -4px var(--glow);
+    transition:transform .4s cubic-bezier(.34,1.56,.64,1);
   }
-  .nav ul{display:flex; gap:2px; list-style:none; margin-left:auto}
+  .mark:hover .orb{transform:rotate(-12deg) scale(1.08)}
+  .nav ul{display:flex; gap:2px; list-style:none; margin-left:auto; position:relative}
   .nav ul a{
     display:block; font-size:13.5px; font-weight:520; color:var(--text-3);
-    padding:7px 12px; border-radius:9px; transition:color .18s, background .18s;
+    padding:7px 13px; border-radius:9px; transition:color .18s, background .18s;
   }
   .nav ul a:hover,.nav ul a.on{color:var(--text); background:var(--surface-2)}
   .toggle{
-    margin-left:6px; width:36px; height:36px; border-radius:11px; cursor:pointer; flex:0 0 auto;
+    margin-left:6px; width:37px; height:37px; border-radius:11px; cursor:pointer; flex:0 0 auto;
     border:1px solid var(--line); background:var(--surface); color:var(--text-2);
-    display:grid; place-items:center; transition:.25s;
+    display:grid; place-items:center; transition:.3s;
   }
-  .toggle:hover{color:var(--text); border-color:var(--line-2); transform:rotate(-20deg)}
+  .toggle:hover{color:var(--text); border-color:var(--line-2); transform:rotate(-22deg) scale(1.06)}
   .toggle svg{width:16px; height:16px}
   html[data-theme="light"] .moon{display:none}
   html:not([data-theme="light"]) .sun{display:none}
-  @media(max-width:760px){ .nav ul{display:none} .nav .inner{padding:12px 20px} }
+  @media(max-width:780px){ .nav ul{display:none} .nav .inner{padding:12px 20px} }
 
-  .wrap{max-width:1080px; margin:0 auto; padding:0 24px}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 24px}
 
-  /* ============ hero ============ */
-  .hero{min-height:clamp(540px,84vh,860px); display:flex; flex-direction:column; justify-content:center; padding:36px 0 40px}
+  /* ================= hero ================= */
+  .hero{min-height:clamp(560px,86vh,900px); display:flex; flex-direction:column; justify-content:center; padding:36px 0 44px; will-change:transform}
   .badge{
     display:inline-flex; align-items:center; gap:9px; align-self:flex-start;
     font-size:12.5px; font-weight:540; color:var(--text-2);
-    border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:6px 14px 6px 11px;
+    border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:6px 15px 6px 11px;
+    backdrop-filter:blur(6px);
   }
   .ping{position:relative; width:7px; height:7px; border-radius:50%; background:var(--a2); flex:0 0 auto}
   .ping::after{content:""; position:absolute; inset:0; border-radius:50%; background:var(--a2); animation:ping 2.4s cubic-bezier(0,0,.2,1) infinite}
-  @keyframes ping{0%{transform:scale(1); opacity:.8} 80%,100%{transform:scale(3.2); opacity:0}}
+  @keyframes ping{0%{transform:scale(1); opacity:.85} 80%,100%{transform:scale(3.4); opacity:0}}
 
   .hero h1{
-    margin-top:22px; font-size:clamp(3.25rem,11vw,7rem); line-height:.92; font-weight:700; letter-spacing:-.045em;
-    background:linear-gradient(120deg,var(--text) 18%, var(--a1) 55%, var(--a2) 88%);
+    margin-top:24px; font-size:clamp(3.4rem,12vw,7.5rem); line-height:.9; font-weight:700; letter-spacing:-.05em;
+    background:linear-gradient(115deg,var(--text) 12%, var(--a1) 46%, var(--a2) 72%, var(--text) 96%);
     -webkit-background-clip:text; background-clip:text; color:transparent;
-    background-size:220% 100%; animation:sheen 9s ease-in-out infinite;
+    background-size:260% 100%; animation:sheen 11s ease-in-out infinite;
   }
   @keyframes sheen{50%{background-position:100% 0}}
-  .typed{margin-top:14px; font-size:clamp(1.15rem,3.4vw,1.85rem); font-weight:560; letter-spacing:-.02em; color:var(--text-2); min-height:1.5em}
+  .typed{margin-top:14px; font-size:clamp(1.15rem,3.5vw,1.9rem); font-weight:560; letter-spacing:-.022em; color:var(--text-2); min-height:1.5em}
   .typed b{color:var(--text); font-weight:640}
-  .caret{display:inline-block; width:2px; height:1em; background:var(--a1); vertical-align:-.14em; margin-left:3px; animation:blink 1.05s steps(2) infinite}
+  .caret{display:inline-block; width:2px; height:1em; background:var(--a1); vertical-align:-.14em; margin-left:3px;
+         box-shadow:0 0 10px var(--glow); animation:blink 1.05s steps(2) infinite}
   @keyframes blink{50%{opacity:0}}
-  .hero .lede{margin-top:22px; max-width:58ch; font-size:clamp(1rem,1.5vw,1.11rem); color:var(--text-2)}
+  .hero .lede{margin-top:24px; max-width:58ch; font-size:clamp(1rem,1.5vw,1.12rem); color:var(--text-2)}
 
-  .cta{display:flex; flex-wrap:wrap; gap:11px; margin-top:32px; align-items:center}
+  .cta{display:flex; flex-wrap:wrap; gap:11px; margin-top:34px; align-items:center}
   .btn{
-    display:inline-flex; align-items:center; gap:9px; font-size:14.5px; font-weight:560;
-    padding:11px 19px; border-radius:12px; border:1px solid var(--line); background:var(--surface);
-    color:var(--text-2); transition:color .2s, border-color .2s, transform .2s, box-shadow .2s, background .2s;
+    position:relative; display:inline-flex; align-items:center; gap:9px; font-size:14.5px; font-weight:560;
+    padding:12px 20px; border-radius:13px; border:1px solid var(--line); background:var(--surface);
+    color:var(--text-2); overflow:hidden; will-change:transform;
+    transition:color .2s, border-color .2s, background .2s, box-shadow .25s, transform .18s ease-out;
   }
-  .btn:hover{color:var(--text); border-color:var(--line-2); transform:translateY(-2px); background:var(--surface-2)}
-  .btn svg{width:16px; height:16px; flex:0 0 auto}
-  .btn.solid{color:#fff; border-color:transparent; background:linear-gradient(120deg,var(--a1),var(--a2)); box-shadow:0 10px 30px -12px var(--glow)}
-  .btn.solid:hover{color:#fff; box-shadow:0 16px 38px -12px var(--glow)}
-  .btn.icon{padding:11px 13px}
-  .scrollcue{margin-top:48px; display:inline-flex; align-items:center; gap:11px; font-size:11.5px; color:var(--text-3); letter-spacing:.14em; text-transform:uppercase; align-self:flex-start}
-  .scrollcue span{display:block; width:1px; height:34px; background:var(--line-2); position:relative; overflow:hidden}
-  .scrollcue span::after{content:""; position:absolute; inset:0; background:var(--a1); animation:trickle 2.2s ease-in-out infinite}
+  .btn::after{
+    content:""; position:absolute; inset:0; opacity:0; transition:opacity .3s;
+    background:radial-gradient(120px circle at var(--bx,50%) var(--by,50%), rgba(255,255,255,.16), transparent 70%);
+  }
+  .btn:hover::after{opacity:1}
+  .btn:hover{color:var(--text); border-color:var(--line-2); background:var(--surface-2)}
+  .btn svg{width:16px; height:16px; flex:0 0 auto; position:relative}
+  .btn.solid{color:#fff; border-color:transparent; background:linear-gradient(120deg,var(--a1),var(--a2)); box-shadow:0 12px 34px -14px var(--glow)}
+  .btn.solid:hover{color:#fff; box-shadow:0 20px 44px -14px var(--glow)}
+  .btn.icon{padding:12px 14px}
+  .scrollcue{margin-top:52px; display:inline-flex; align-items:center; gap:11px; font-size:11.5px; color:var(--text-3); letter-spacing:.16em; text-transform:uppercase; align-self:flex-start}
+  .scrollcue span{display:block; width:1px; height:36px; background:var(--line-2); position:relative; overflow:hidden}
+  .scrollcue span::after{content:""; position:absolute; inset:0; background:var(--a1); animation:trickle 2.3s ease-in-out infinite}
   @keyframes trickle{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
 
-  /* ============ stats ============ */
-  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px}
-  .stat{border:1px solid var(--line); background:var(--surface); border-radius:var(--radius); padding:20px; position:relative; overflow:hidden}
-  .stat::after{content:""; position:absolute; left:0; right:0; top:0; height:1px; background:linear-gradient(90deg,transparent,var(--a1),transparent); opacity:.55}
-  .stat b{display:block; font-size:clamp(1.55rem,3.4vw,2.05rem); font-weight:680; letter-spacing:-.03em; font-variant-numeric:tabular-nums; line-height:1.1}
+  /* ================= stats ================= */
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:12px}
+  .stat{
+    border:1px solid var(--line); background:var(--surface); border-radius:var(--radius); padding:21px;
+    position:relative; overflow:hidden; backdrop-filter:blur(8px); transition:border-color .25s, transform .25s;
+  }
+  .stat:hover{border-color:var(--line-2); transform:translateY(-3px)}
+  .stat::after{content:""; position:absolute; left:0; right:0; top:0; height:1px;
+    background:linear-gradient(90deg,transparent,var(--a1),transparent); opacity:.6}
+  .stat b{display:block; font-size:clamp(1.6rem,3.4vw,2.1rem); font-weight:680; letter-spacing:-.035em; font-variant-numeric:tabular-nums; line-height:1.1}
   .stat span{display:block; margin-top:6px; font-size:12.5px; color:var(--text-3); line-height:1.5}
 
-  /* ============ sections ============ */
-  section{padding:96px 0 0; scroll-margin-top:84px}
-  .head{display:flex; align-items:baseline; gap:16px; margin-bottom:36px}
-  .head h2{font-size:clamp(1.55rem,3.6vw,2.1rem); font-weight:660; letter-spacing:-.032em; white-space:nowrap}
+  /* ================= sections ================= */
+  section{padding:104px 0 0; scroll-margin-top:84px}
+  .head{display:flex; align-items:baseline; gap:16px; margin-bottom:38px}
+  .head h2{font-size:clamp(1.6rem,3.6vw,2.15rem); font-weight:660; letter-spacing:-.035em; white-space:nowrap}
   .head .rule{flex:1; height:1px; background:linear-gradient(90deg,var(--line-2),transparent)}
   .head .n{font-size:12px; font-weight:620; color:var(--a1); letter-spacing:.1em; font-variant-numeric:tabular-nums}
 
-  /* ============ experience ============ */
-  .xp{display:grid; grid-template-columns:225px 1fr; gap:36px; align-items:start}
+  /* ================= experience ================= */
+  .xp{display:grid; grid-template-columns:230px 1fr; gap:38px; align-items:start}
   .tabs{display:flex; flex-direction:column; gap:4px; border-left:1px solid var(--line)}
   .tab{
     position:relative; text-align:left; font:inherit; font-size:14.5px; font-weight:540; cursor:pointer;
-    background:none; border:0; color:var(--text-3); padding:13px 16px; border-radius:0 10px 10px 0;
+    background:none; border:0; color:var(--text-3); padding:13px 16px; border-radius:0 11px 11px 0;
     transition:color .2s, background .2s;
   }
   .tab::before{content:""; position:absolute; left:-1px; top:8px; bottom:8px; width:2px; background:var(--a1);
-    border-radius:2px; transform:scaleY(0); transition:transform .3s cubic-bezier(.4,1.4,.5,1)}
+    border-radius:2px; box-shadow:0 0 10px var(--glow); transform:scaleY(0); transition:transform .32s cubic-bezier(.4,1.4,.5,1)}
   .tab:hover{color:var(--text-2); background:var(--surface)}
   .tab[aria-selected="true"]{color:var(--text); background:var(--surface)}
   .tab[aria-selected="true"]::before{transform:scaleY(1)}
   .tab small{display:block; font-size:11.5px; color:var(--text-3); font-weight:450; margin-top:1px; font-variant-numeric:tabular-nums}
 
   .panel[hidden]{display:none}
-  .panel{animation:fadein .42s ease both}
-  @keyframes fadein{from{opacity:0; transform:translateY(10px)}}
-  .panel h3{font-size:1.2rem; font-weight:640; letter-spacing:-.02em}
+  .panel h3{font-size:1.22rem; font-weight:640; letter-spacing:-.022em}
   .panel h3 em{font-style:normal; color:var(--a1)}
   .panel .where{margin-top:4px; font-size:13.5px; color:var(--text-3)}
-  .panel ul{list-style:none; margin-top:20px; display:grid; gap:13px}
-  .panel li{position:relative; padding-left:27px; font-size:15px; color:var(--text-2)}
+  .panel ul{list-style:none; margin-top:22px; display:grid; gap:13px}
+  .panel li{position:relative; padding-left:28px; font-size:15px; color:var(--text-2);
+            opacity:0; transform:translateX(-8px); animation:slidein .45s cubic-bezier(.2,.8,.3,1) forwards}
+  @keyframes slidein{to{opacity:1; transform:none}}
   .panel li svg{position:absolute; left:0; top:.44em; width:15px; height:15px; color:var(--a2)}
   .panel li strong{color:var(--text); font-weight:600}
-  @media(max-width:760px){
+  @media(max-width:780px){
     .xp{grid-template-columns:1fr; gap:22px}
     .tabs{flex-direction:row; overflow-x:auto; border-left:0; border-bottom:1px solid var(--line); gap:2px; scrollbar-width:none}
     .tabs::-webkit-scrollbar{display:none}
-    .tab{white-space:nowrap; border-radius:10px 10px 0 0; padding:11px 15px}
+    .tab{white-space:nowrap; border-radius:11px 11px 0 0; padding:11px 15px}
     .tab::before{left:8px; right:8px; top:auto; bottom:-1px; width:auto; height:2px; transform:scaleX(0)}
     .tab[aria-selected="true"]::before{transform:scaleX(1)}
   }
 
-  /* ============ work cards ============ */
-  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:14px; list-style:none}
+  /* ================= work cards ================= */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(272px,1fr)); gap:14px; list-style:none; perspective:1100px}
   .card{
-    position:relative; display:flex; flex-direction:column; gap:10px; isolation:isolate;
+    position:relative; display:flex; flex-direction:column; gap:11px; isolation:isolate;
     border:1px solid var(--line); background:var(--surface); border-radius:var(--radius);
-    padding:22px; transition:border-color .25s, transform .25s, box-shadow .25s;
+    padding:23px; backdrop-filter:blur(8px); transform-style:preserve-3d; will-change:transform;
+    transition:border-color .25s, box-shadow .25s, transform .3s cubic-bezier(.2,.8,.3,1);
   }
   .card::before{
     content:""; position:absolute; inset:0; border-radius:var(--radius); z-index:-1; opacity:0; transition:opacity .3s;
-    background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%), color-mix(in srgb, var(--a1) 20%, transparent), transparent 70%);
+    background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%), color-mix(in srgb, var(--a1) 24%, transparent), transparent 68%);
   }
-  .card:hover{transform:translateY(-4px); border-color:var(--line-2); box-shadow:0 22px 46px -28px rgba(0,0,0,.8)}
-  .card:hover::before{opacity:1}
+  .card::after{
+    content:""; position:absolute; inset:-1px; border-radius:var(--radius); z-index:-1; opacity:0; transition:opacity .3s;
+    background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%), color-mix(in srgb, var(--a1) 60%, transparent), transparent 60%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude; padding:1px;
+  }
+  .card:hover{border-color:transparent; box-shadow:0 26px 54px -30px rgba(0,0,0,.85)}
+  .card:hover::before,.card:hover::after{opacity:1}
   .card:focus-within{border-color:var(--a1)}
-  .card .ico{width:38px; height:38px; border-radius:11px; display:grid; place-items:center; color:var(--a1); border:1px solid var(--line); background:var(--surface-2)}
+  .card .ico{width:39px; height:39px; border-radius:12px; display:grid; place-items:center; color:var(--a1);
+             border:1px solid var(--line); background:var(--surface-2); transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+  .card:hover .ico{transform:translateZ(28px) scale(1.06)}
   .card .ico svg{width:18px; height:18px}
-  .card h3{font-size:1rem; font-weight:630; letter-spacing:-.015em; display:flex; align-items:center; gap:7px}
+  .card h3{font-size:1rem; font-weight:630; letter-spacing:-.018em; display:flex; align-items:center; gap:7px}
   .card h3 a::after{content:""; position:absolute; inset:0; border-radius:var(--radius)}
-  .card .arrow{width:13px; height:13px; color:var(--text-3); transition:transform .25s, color .25s}
+  .card .arrow{width:13px; height:13px; color:var(--text-3); transition:transform .28s, color .28s}
   .card:hover .arrow{transform:translate(3px,-3px); color:var(--a1)}
   .card p{font-size:14px; color:var(--text-2); line-height:1.6; flex:1}
   .card .tag{font-size:11px; font-weight:620; letter-spacing:.07em; text-transform:uppercase; color:var(--text-3)}
   .more{
-    display:inline-flex; align-items:center; gap:9px; margin-top:26px; font-size:14.5px; font-weight:560;
+    display:inline-flex; align-items:center; gap:9px; margin-top:28px; font-size:14.5px; font-weight:560;
     color:var(--text); border-bottom:1px solid var(--line-2); padding-bottom:3px; transition:gap .2s, border-color .2s;
   }
-  .more:hover{gap:14px; border-bottom-color:var(--a1)}
+  .more:hover{gap:15px; border-bottom-color:var(--a1)}
   .more svg{width:15px; height:15px; color:var(--a1)}
 
-  /* ============ skills ============ */
+  /* ================= skills ================= */
   .skills{display:grid; gap:24px}
   .srow{display:grid; grid-template-columns:150px 1fr; gap:16px; align-items:start}
   .srow dt{font-size:12px; font-weight:620; letter-spacing:.08em; text-transform:uppercase; color:var(--text-3); padding-top:7px}
   .srow dd{display:flex; flex-wrap:wrap; gap:8px}
   .pill{
     font-size:13.5px; font-weight:520; color:var(--text-2); cursor:default;
-    border:1px solid var(--line); background:var(--surface); border-radius:9px; padding:6px 13px;
-    transition:color .2s, border-color .2s, transform .2s, background .2s;
+    border:1px solid var(--line); background:var(--surface); border-radius:10px; padding:6px 13px;
+    transition:color .25s, border-color .25s, transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s;
   }
-  .pill:hover{color:var(--text); border-color:var(--a1); transform:translateY(-2px); background:var(--surface-2)}
+  .pill:hover{color:var(--text); border-color:var(--a1); transform:translateY(-3px); box-shadow:0 10px 22px -14px var(--glow)}
   @media(max-width:620px){ .srow{grid-template-columns:1fr; gap:9px} .srow dt{padding-top:0} }
 
-  /* ============ timeline ============ */
-  .tl{position:relative; padding-left:28px; list-style:none}
+  /* ================= timeline ================= */
+  .tl{position:relative; padding-left:29px; list-style:none}
   .tl::before{content:""; position:absolute; left:5px; top:8px; bottom:8px; width:1px; background:linear-gradient(var(--a1),var(--line),transparent)}
-  .tl li{position:relative; padding-bottom:30px}
+  .tl li{position:relative; padding-bottom:32px}
   .tl li:last-child{padding-bottom:0}
-  .tl li::before{content:""; position:absolute; left:-27px; top:9px; width:11px; height:11px; border-radius:50%;
-    background:var(--bg); border:2px solid var(--a1); box-shadow:0 0 0 4px color-mix(in srgb, var(--a1) 12%, transparent)}
+  .tl li::before{content:""; position:absolute; left:-28px; top:9px; width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--a1); box-shadow:0 0 0 4px color-mix(in srgb, var(--a1) 12%, transparent);
+    transition:transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s}
+  .tl li:hover::before{transform:scale(1.25); box-shadow:0 0 0 6px color-mix(in srgb, var(--a1) 18%, transparent)}
   .tl .when{font-size:11.5px; font-weight:620; letter-spacing:.08em; text-transform:uppercase; color:var(--a1); font-variant-numeric:tabular-nums}
-  .tl h3{font-size:1.02rem; font-weight:620; margin-top:3px; letter-spacing:-.015em}
+  .tl h3{font-size:1.03rem; font-weight:620; margin-top:3px; letter-spacing:-.018em}
   .tl p:last-child{font-size:14.25px; color:var(--text-2); max-width:64ch; margin-top:3px}
   .tl a{color:var(--text); border-bottom:1px solid var(--line-2)}
   .tl a:hover{border-bottom-color:var(--a1)}
 
-  /* ============ contact ============ */
+  /* ================= contact ================= */
   .contact{
-    border:1px solid var(--line); border-radius:22px; padding:clamp(32px,5vw,60px);
-    background:var(--surface); position:relative; overflow:hidden; text-align:center;
+    border:1px solid var(--line); border-radius:24px; padding:clamp(34px,5vw,64px);
+    background:var(--surface); position:relative; overflow:hidden; text-align:center; backdrop-filter:blur(8px);
   }
-  .contact::before{content:""; position:absolute; inset:-70% 22% auto; height:240px; filter:blur(70px); opacity:.4;
+  .contact::before{content:""; position:absolute; inset:-75% 20% auto; height:260px; filter:blur(72px); opacity:.45;
     background:radial-gradient(closest-side,var(--a1),transparent)}
-  .contact h2{font-size:clamp(1.7rem,4.4vw,2.5rem); font-weight:670; letter-spacing:-.035em}
-  .contact p{margin:14px auto 0; max-width:48ch; color:var(--text-2)}
-  .contact .cta{justify-content:center; margin-top:28px}
+  .contact h2{font-size:clamp(1.75rem,4.6vw,2.6rem); font-weight:670; letter-spacing:-.038em}
+  .contact p{margin:15px auto 0; max-width:48ch; color:var(--text-2)}
+  .contact .cta{justify-content:center; margin-top:30px}
 
-  footer{margin-top:80px; padding:26px 0 60px; border-top:1px solid var(--line);
+  footer{margin-top:84px; padding:26px 0 64px; border-top:1px solid var(--line);
          color:var(--text-3); font-size:13px; display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between}
 
-  /* ============ reveal ============ */
-  .rv{opacity:0; transform:translateY(22px); transition:opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1)}
+  /* ================= reveal ================= */
+  .rv{opacity:0; transform:translateY(24px); transition:opacity .75s cubic-bezier(.2,.7,.3,1), transform .75s cubic-bezier(.2,.7,.3,1)}
   .rv.in{opacity:1; transform:none}
 
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important; transition:none!important}
     .rv{opacity:1; transform:none}
+    .panel li{opacity:1; transform:none}
+    #cursor,#grain{display:none}
   }
 </style>
 </head>
@@ -289,7 +332,9 @@
 
 <div id="veil"></div>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<canvas id="dots" aria-hidden="true"></canvas>
+<canvas id="flow" aria-hidden="true"></canvas>
+<div id="cursor" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
 <div id="bar"></div>
 
 <header class="nav" id="nav">
@@ -311,7 +356,7 @@
 
 <div class="wrap" id="top">
 
-  <section class="hero">
+  <section class="hero" id="hero">
     <p class="badge"><span class="ping" aria-hidden="true"></span> Hyderabad, India — open to interesting problems</p>
     <h1>Rahul</h1>
     <p class="typed"><b>I build</b> <span id="rot"></span><span class="caret" aria-hidden="true"></span></p>
@@ -322,18 +367,18 @@
       to end, from idea to live URL. I like problems where success is a number that moves.
     </p>
     <div class="cta">
-      <a class="btn solid" href="#work">
+      <a class="btn solid magnetic" href="#work">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         See the work
       </a>
-      <a class="btn" href="mailto:rahulatrkm@gmail.com">
+      <a class="btn magnetic" href="mailto:rahulatrkm@gmail.com">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.6 6.8l8.4 5.9 8.4-5.9"/></svg>
         Say hello
       </a>
-      <a class="btn icon" href="https://www.linkedin.com/in/rahuldevelops/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">
+      <a class="btn icon magnetic" href="https://www.linkedin.com/in/rahuldevelops/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
       </a>
-      <a class="btn icon" href="https://github.com/rahulatrkm" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">
+      <a class="btn icon magnetic" href="https://github.com/rahulatrkm" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
       </a>
     </div>
@@ -500,15 +545,15 @@
         <h2>Got something worth building?</h2>
         <p>Roles, collaborations, or an argument about why your product's support flow is broken — all welcome. I read everything.</p>
         <div class="cta">
-          <a class="btn solid" href="mailto:rahulatrkm@gmail.com">
+          <a class="btn solid magnetic" href="mailto:rahulatrkm@gmail.com">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.6 6.8l8.4 5.9 8.4-5.9"/></svg>
             rahulatrkm@gmail.com
           </a>
-          <a class="btn" href="https://www.linkedin.com/in/rahuldevelops/" target="_blank" rel="noopener">
+          <a class="btn magnetic" href="https://www.linkedin.com/in/rahuldevelops/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
             LinkedIn
           </a>
-          <a class="btn" href="https://github.com/rahulatrkm" target="_blank" rel="noopener">
+          <a class="btn magnetic" href="https://github.com/rahulatrkm" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
             GitHub
           </a>
@@ -527,9 +572,10 @@
 <script>
 "use strict";
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = matchMedia("(pointer: fine)").matches;
 const root = document.documentElement;
 
-/* ---------- theme ---------- */
+/* ---------------- theme ---------------- */
 let stored = null;
 try { stored = localStorage.getItem("theme"); } catch (e) {}
 if (stored) root.dataset.theme = stored;
@@ -537,44 +583,50 @@ document.getElementById("theme").addEventListener("click", () => {
   const next = root.dataset.theme === "light" ? "dark" : "light";
   root.dataset.theme = next;
   try { localStorage.setItem("theme", next); } catch (e) {}
-  document.querySelector('meta[name="theme-color"]').content = next === "light" ? "#fbfbfd" : "#07080c";
-  window.repaintDots && window.repaintDots();
+  document.querySelector('meta[name="theme-color"]').content = next === "light" ? "#fafafc" : "#06070b";
+  window.flowRetheme && window.flowRetheme();
 });
 
 document.getElementById("yr").textContent = new Date().getFullYear();
 
-/* ---------- scroll progress and sticky nav ---------- */
+/* ---------------- scroll progress, sticky nav, hero parallax ---------------- */
 const bar = document.getElementById("bar");
 const nav = document.getElementById("nav");
+const hero = document.getElementById("hero");
 let ticking = false;
 addEventListener("scroll", () => {
   if (ticking) return;
   ticking = true;
   requestAnimationFrame(() => {
+    const y = scrollY;
     const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
-    nav.classList.toggle("stuck", scrollY > 8);
+    bar.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+    nav.classList.toggle("stuck", y > 8);
+    if (!reduced && y < innerHeight) {
+      hero.style.transform = "translateY(" + y * 0.14 + "px)";
+      hero.style.opacity = String(Math.max(0, 1 - y / (innerHeight * 0.9)));
+    }
     ticking = false;
   });
 }, { passive: true });
 
-/* ---------- active nav link ---------- */
+/* ---------------- active nav link ---------------- */
 const links = [...document.querySelectorAll(".nav ul a")];
-const spy = new IntersectionObserver(entries => {
-  entries.forEach(e => {
+const spy = new IntersectionObserver(es => {
+  es.forEach(e => {
     if (!e.isIntersecting) return;
     links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
   });
 }, { rootMargin: "-45% 0px -50% 0px" });
 document.querySelectorAll("main section").forEach(s => spy.observe(s));
 
-/* ---------- reveal on scroll ---------- */
+/* ---------------- reveal on scroll ---------------- */
 const rv = document.querySelectorAll(".rv");
 if (reduced) {
   rv.forEach(el => el.classList.add("in"));
 } else {
-  const io = new IntersectionObserver((entries, obs) => {
-    entries.forEach((e, i) => {
+  const io = new IntersectionObserver((es, obs) => {
+    es.forEach((e, i) => {
       if (!e.isIntersecting) return;
       setTimeout(() => e.target.classList.add("in"), i * 70);
       obs.unobserve(e.target);
@@ -583,7 +635,7 @@ if (reduced) {
   rv.forEach(el => io.observe(el));
 }
 
-/* ---------- typed rotator ---------- */
+/* ---------------- typed rotator ---------------- */
 const PHRASES = [
   "support that actually helps.",
   "systems that catch fraud quietly.",
@@ -599,25 +651,25 @@ if (reduced) {
     const word = PHRASES[p];
     i += deleting ? -1 : 1;
     rot.textContent = word.slice(0, i);
-    let wait = deleting ? 32 : 62;
+    let wait = deleting ? 30 : 60;
     if (!deleting && i === word.length) { wait = 2200; deleting = true; }
     else if (deleting && i === 0) { deleting = false; p = (p + 1) % PHRASES.length; wait = 300; }
     setTimeout(tick, wait);
   })();
 }
 
-/* ---------- count-up stats ---------- */
+/* ---------------- count-up stats ---------------- */
 const nums = [...document.querySelectorAll(".stat b")];
 const label = (el, v) => (el.dataset.prefix || "") + v + (el.dataset.suffix || "");
 if (reduced) {
   nums.forEach(el => { el.textContent = label(el, el.dataset.to); });
 } else {
-  const io = new IntersectionObserver((entries, obs) => {
-    entries.forEach(e => {
+  const io = new IntersectionObserver((es, obs) => {
+    es.forEach(e => {
       if (!e.isIntersecting) return;
       const el = e.target, to = +el.dataset.to, t0 = performance.now();
       (function step(now) {
-        const k = Math.min(1, (now - t0) / 1100);
+        const k = Math.min(1, (now - t0) / 1200);
         el.textContent = label(el, Math.round(to * (1 - Math.pow(1 - k, 3))));
         if (k < 1) requestAnimationFrame(step);
       })(t0);
@@ -627,14 +679,22 @@ if (reduced) {
   nums.forEach(el => io.observe(el));
 }
 
-/* ---------- experience tabs ---------- */
+/* ---------------- experience tabs ---------------- */
 const tabs = [...document.querySelectorAll(".tab")];
 function select(tab) {
   tabs.forEach(t => {
     const on = t === tab;
     t.setAttribute("aria-selected", on ? "true" : "false");
     t.tabIndex = on ? 0 : -1;
-    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    const panel = document.getElementById(t.getAttribute("aria-controls"));
+    panel.hidden = !on;
+    if (on && !reduced) {
+      panel.querySelectorAll("li").forEach((li, i) => {
+        li.style.animation = "none";
+        void li.offsetWidth;
+        li.style.animation = "slidein .45s cubic-bezier(.2,.8,.3,1) " + (i * 55) + "ms forwards";
+      });
+    }
   });
 }
 tabs.forEach(t => t.addEventListener("click", () => select(t)));
@@ -652,72 +712,178 @@ document.querySelector(".tabs").addEventListener("keydown", e => {
   select(tabs[n]);
 });
 
-/* ---------- cursor spotlight on cards ---------- */
-document.getElementById("cards").addEventListener("pointermove", e => {
-  const card = e.target.closest(".card");
-  if (!card) return;
-  const r = card.getBoundingClientRect();
-  card.style.setProperty("--mx", (e.clientX - r.left) + "px");
-  card.style.setProperty("--my", (e.clientY - r.top) + "px");
-}, { passive: true });
+/* ---------------- card tilt + spotlight ---------------- */
+if (fine && !reduced) {
+  const cards = document.getElementById("cards");
+  cards.addEventListener("pointermove", e => {
+    const card = e.target.closest(".card");
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    card.style.transform =
+      "perspective(1100px) rotateY(" + (px - .5) * 7 + "deg) rotateX(" + (.5 - py) * 7 + "deg) translateY(-5px)";
+  }, { passive: true });
+  cards.addEventListener("pointerleave", () => {
+    cards.querySelectorAll(".card").forEach(c => { c.style.transform = ""; });
+  }, { passive: true });
+  cards.addEventListener("pointerout", e => {
+    const card = e.target.closest(".card");
+    if (card && !card.contains(e.relatedTarget)) card.style.transform = "";
+  }, { passive: true });
 
-/* ---------- interactive dot field ----------
-   Purely decorative, so it yields: no animation loop on small screens, when the
-   tab is hidden, or when the visitor has asked for reduced motion. */
+  /* magnetic buttons */
+  document.querySelectorAll(".magnetic").forEach(btn => {
+    btn.addEventListener("pointermove", e => {
+      const r = btn.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2);
+      const dy = e.clientY - (r.top + r.height / 2);
+      btn.style.transform = "translate(" + dx * .18 + "px," + dy * .28 + "px)";
+      btn.style.setProperty("--bx", (e.clientX - r.left) + "px");
+      btn.style.setProperty("--by", (e.clientY - r.top) + "px");
+    }, { passive: true });
+    btn.addEventListener("pointerleave", () => { btn.style.transform = ""; }, { passive: true });
+  });
+}
+
+/* ---------------- flow field ----------------
+   Particles ride a smooth vector field and leave fading ribbons. The pointer
+   adds a swirl, a click sends a ring outward. Entirely decorative, so it stops
+   on hidden tabs and never starts under prefers-reduced-motion. */
 (function () {
-  const cv = document.getElementById("dots");
-  const ctx = cv.getContext("2d");
-  const GAP = 32, REACH = 155;
-  let w = 0, h = 0, cols = 0, rows = 0, mx = -9e9, my = -9e9, t = 0, raf = 0;
-  let rgb = "150,163,200";
+  const cv = document.getElementById("flow");
+  const ctx = cv.getContext("2d", { alpha: true });
+  if (!ctx) return;
 
-  const readColor = () => { rgb = getComputedStyle(root).getPropertyValue("--dot").trim() || rgb; };
+  const SPEED = 1.15, REACH = 200, LIFE = 380;
+  let w = 0, h = 0, dpr = 1, parts = [], raf = 0, t = 0;
+  let mx = -1e5, my = -1e5, hasPointer = false;
+  let colors = [], trail = .1, ink = .3;
+  const rings = [];
+
+  const css = n => getComputedStyle(root).getPropertyValue(n).trim();
+  function theme() {
+    colors = [css("--p1") || "124,140,255", css("--p2") || "79,209,197", css("--p3") || "246,165,192"];
+    trail = parseFloat(css("--trail")) || .1;
+    ink = parseFloat(css("--ink")) || .3;
+  }
+
+  const spawn = p => {
+    p.x = Math.random() * w; p.y = Math.random() * h;
+    p.px = p.x; p.py = p.y;
+    p.vx = 0; p.vy = 0;
+    p.life = Math.random() * LIFE;
+    p.c = (Math.random() * 3) | 0;
+    p.wgt = .55 + Math.random() * 1.15;
+    return p;
+  };
 
   function size() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    dpr = Math.min(devicePixelRatio || 1, 2);
     w = innerWidth; h = innerHeight;
     cv.width = w * dpr; cv.height = h * dpr;
     cv.style.width = w + "px"; cv.style.height = h + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cols = Math.ceil(w / GAP) + 1;
-    rows = Math.ceil(h / GAP) + 1;
+    ctx.lineCap = "round";
+    const want = Math.max(150, Math.min(460, Math.round((w * h) / 5400)));
+    parts = new Array(want).fill(0).map(() => spawn({}));
   }
 
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-    for (let x = 0; x < cols; x++) {
-      for (let y = 0; y < rows; y++) {
-        const px = x * GAP, py = y * GAP;
-        const wave = reduced ? 0 : Math.sin((px + py) * .012 + t) * 1.5;
-        const dx = px - mx, dy = py - my;
-        const d = Math.hypot(dx, dy);
-        const near = d < REACH ? 1 - d / REACH : 0;
-        const e = near * near;
-        ctx.beginPath();
-        ctx.arc(px + wave + dx * e * .14, py + wave + dy * e * .14,
-                Math.max(.25, .85 + wave * .16 + e * 2.7), 0, 6.2832);
-        ctx.fillStyle = "rgba(" + rgb + "," + (.15 + e * .6) + ")";
-        ctx.fill();
-      }
+  /* cheap smooth field — three offset sine terms read like curl noise */
+  function angleAt(x, y) {
+    const s = .0018;
+    return (Math.sin(x * s + t) + Math.sin(y * s * 1.35 - t * .7) + Math.sin((x + y) * s * .55 + t * .45)) * 1.45;
+  }
+
+  function frame() {
+    t += .0022;
+
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0,0,0," + trail + ")";
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = "source-over";
+
+    for (let r = rings.length - 1; r >= 0; r--) {
+      rings[r].r += 7;
+      if (rings[r].r > Math.max(w, h)) rings.splice(r, 1);
     }
+
+    const groups = [[], [], []];
+    for (const p of parts) {
+      const a = angleAt(p.x, p.y);
+      p.vx = p.vx * .86 + Math.cos(a) * SPEED * .34;
+      p.vy = p.vy * .86 + Math.sin(a) * SPEED * .34;
+
+      if (hasPointer) {
+        const dx = p.x - mx, dy = p.y - my;
+        const d = Math.hypot(dx, dy);
+        if (d < REACH && d > .5) {
+          const f = (1 - d / REACH) * (1 - d / REACH);
+          p.vx += (-dy / d) * f * 2.9 + (dx / d) * f * 1.5;
+          p.vy += (dx / d) * f * 2.9 + (dy / d) * f * 1.5;
+        }
+      }
+
+      for (const ring of rings) {
+        const dx = p.x - ring.x, dy = p.y - ring.y;
+        const d = Math.hypot(dx, dy) || 1;
+        const band = Math.abs(d - ring.r);
+        if (band < 95) {
+          const f = (1 - band / 95) * 1.9;
+          p.vx += (dx / d) * f;
+          p.vy += (dy / d) * f;
+        }
+      }
+
+      p.px = p.x; p.py = p.y;
+      p.x += p.vx; p.y += p.vy;
+
+      if (p.x < -40 || p.x > w + 40 || p.y < -40 || p.y > h + 40 || ++p.life > LIFE) { spawn(p); continue; }
+      groups[p.c].push(p);
+    }
+
+    for (let c = 0; c < 3; c++) {
+      const g = groups[c];
+      if (!g.length) continue;
+      ctx.strokeStyle = "rgba(" + colors[c] + "," + ink + ")";
+      ctx.lineWidth = .9;
+      ctx.beginPath();
+      for (const p of g) { ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); }
+      ctx.stroke();
+    }
+
+    raf = requestAnimationFrame(frame);
   }
 
-  const animated = () => !reduced && innerWidth > 760;
-  function loop() { t += .012; draw(); raf = requestAnimationFrame(loop); }
-  function start() { if (!raf && animated()) raf = requestAnimationFrame(loop); }
-  function stop() { cancelAnimationFrame(raf); raf = 0; }
+  const start = () => { if (!raf && !reduced) raf = requestAnimationFrame(frame); };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
 
-  window.repaintDots = () => { readColor(); draw(); };
+  window.flowRetheme = () => { theme(); ctx.clearRect(0, 0, w, h); };
+
+  const glow = document.getElementById("cursor");
+  let gx = 0, gy = 0, tx = 0, ty = 0, gaf = 0;
+  function glide() {
+    gx += (tx - gx) * .12; gy += (ty - gy) * .12;
+    glow.style.transform = "translate3d(" + gx + "px," + gy + "px,0)";
+    gaf = requestAnimationFrame(glide);
+  }
 
   addEventListener("pointermove", e => {
-    mx = e.clientX; my = e.clientY;
-    if (!animated()) draw();
+    mx = e.clientX; my = e.clientY; hasPointer = true;
+    tx = mx; ty = my;
+    if (fine && !reduced) { glow.style.opacity = ".85"; if (!gaf) { gx = tx; gy = ty; glide(); } }
   }, { passive: true });
-  addEventListener("pointerleave", () => { mx = my = -9e9; if (!animated()) draw(); }, { passive: true });
-  addEventListener("resize", () => { size(); draw(); animated() ? start() : stop(); }, { passive: true });
+  addEventListener("pointerleave", () => { hasPointer = false; glow.style.opacity = "0"; }, { passive: true });
+  addEventListener("pointerdown", e => {
+    rings.push({ x: e.clientX, y: e.clientY, r: 0 });
+    if (rings.length > 4) rings.shift();
+  }, { passive: true });
+
+  addEventListener("resize", () => { size(); ctx.clearRect(0, 0, w, h); }, { passive: true });
   document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
 
-  readColor(); size(); draw(); start();
+  theme(); size(); start();
 })();
 </script>
 </body>
