@@ -72,16 +72,21 @@
 
   /* ================= backdrop ================= */
   #veil{position:fixed; inset:0; z-index:-4; background:radial-gradient(125% 95% at 50% -12%, var(--bg-2), var(--bg) 62%)}
-  .aurora{position:fixed; inset:-30%; z-index:-3; pointer-events:none; filter:blur(110px); opacity:.4}
-  html[data-theme="light"] .aurora{opacity:.24}
-  .aurora i{position:absolute; display:block; border-radius:50%; mix-blend-mode:screen}
-  html[data-theme="light"] .aurora i{mix-blend-mode:multiply}
-  .aurora i:nth-child(1){width:48vw; height:48vw; left:1%;  top:2%;   background:var(--a1); animation:d1 30s ease-in-out infinite}
-  .aurora i:nth-child(2){width:40vw; height:40vw; right:3%; top:18%;  background:var(--a2); animation:d2 36s ease-in-out infinite}
-  .aurora i:nth-child(3){width:36vw; height:36vw; left:34%; bottom:0;  background:var(--a3); animation:d3 42s ease-in-out infinite}
-  @keyframes d1{50%{transform:translate3d(15vw,11vh,0) scale(1.2)}}
-  @keyframes d2{50%{transform:translate3d(-13vw,15vh,0) scale(.82)}}
-  @keyframes d3{50%{transform:translate3d(11vw,-13vh,0) scale(1.14)}}
+
+  /* This was three circles drifting under filter:blur(110px). Because they
+     never stopped moving, the browser re-blurred a surface 1.6x the viewport
+     on every single frame: measured on a 1600x1000 window it cost more than
+     half the frame budget and held the whole page at 30fps, the lattice on top
+     of it being nearly free by comparison. A radial gradient is the same soft
+     wash of colour and is painted once, so the page runs at 60. */
+  .aurora{
+    position:fixed; inset:0; z-index:-3; pointer-events:none; opacity:.42; mix-blend-mode:screen;
+    background:
+      radial-gradient(42vw 42vw at 12% 8%,  var(--a1), transparent 68%),
+      radial-gradient(36vw 36vw at 88% 32%, var(--a2), transparent 68%),
+      radial-gradient(34vw 34vw at 44% 98%, var(--a3), transparent 68%);
+  }
+  html[data-theme="light"] .aurora{opacity:.26; mix-blend-mode:multiply}
 
   #flow{position:fixed; inset:0; z-index:-2; pointer-events:none}
   #grain{
@@ -330,7 +335,7 @@
 <a class="skip" href="#work">Skip to work</a>
 
 <div id="veil"></div>
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="aurora" aria-hidden="true"></div>
 <canvas id="flow" aria-hidden="true"></canvas>
 <div id="cursor" aria-hidden="true"></div>
 <div id="grain" aria-hidden="true"></div>
@@ -364,7 +369,7 @@
       Software Engineer II at Microsoft. I design and build the systems underneath the
       product — onboarding frameworks, data pipelines and AI integrations that other teams
       depend on. The part I like most comes before the code: digging into a problem nobody
-      has solved yet and working out what is actually possible. Sixteen products of my own,
+      has solved yet and working out what is actually possible. Twenty products of my own,
       taken from a blank page to a live URL.
     </p>
     <div class="cta">
@@ -390,7 +395,7 @@
     <div class="stat"><b data-to="5" data-suffix="+">0</b><span>years shipping production software</span></div>
     <div class="stat"><b data-to="84" data-prefix="$" data-suffix="M">0</b><span>projected revenue impact at Microsoft</span></div>
     <div class="stat"><b data-to="2" data-suffix="×">0</b><span>click-through on contextual self-help</span></div>
-    <div class="stat"><b data-to="16">0</b><span>products designed and shipped on my own</span></div>
+    <div class="stat"><b data-to="20">0</b><span>products designed and shipped on my own</span></div>
   </dl>
 
   <main>
@@ -434,9 +439,21 @@
           <p>A daily delivery register: one tap a day, an exact monthly bill for your vendor, and family sync by code.</p>
           <span class="tag">Everyday · Home</span>
         </li>
+        <li class="card">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h7l4 4v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M14 4v4h4"/><path d="M8.5 15.5h7"/></svg></span>
+          <h3><a href="https://rahulatrkm.github.io/quire/" target="_blank" rel="noopener">Quire<span class="sr"> — open in a new tab</span></a><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></h3>
+          <p>Seventeen PDF tools that never see your file. Merge, split, sign, protect and redact so the words are really gone — turn off your network and it all still works.</p>
+          <span class="tag">Privacy · Documents</span>
+        </li>
+        <li class="card">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="6" r="2.2"/><circle cx="18.5" cy="12" r="2.2"/><circle cx="5.5" cy="18" r="2.2"/><path d="M7.7 6.9l8.6 3.9M7.7 17.1l8.6-3.9"/></svg></span>
+          <h3><a href="https://rahulatrkm.github.io/junction/" target="_blank" rel="noopener">Junction<span class="sr"> — open in a new tab</span></a><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></h3>
+          <p>Build an AI pipeline as a graph instead of a thousand lines of glue, then export plain Python or TypeScript that needs nothing from me.</p>
+          <span class="tag">AI · Developer</span>
+        </li>
       </ul>
       <a class="more rv" href="https://rahulatrkm.github.io/portfolio/">
-        All sixteen — apps, developer tools and games
+        All twenty — apps, developer tools and games
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </section>
@@ -536,7 +553,7 @@
         <li>
           <p class="when">2016 — 2020</p>
           <h3>B.Tech, Electronics &amp; Communication — VNIT Nagpur</h3>
-          <p>Mentored <a href="http://www.ivlabs.in/" target="_blank" rel="noopener">IvLabs</a> summer projects on anti-theft devices and self-balancing platforms.</p>
+          <p>Mentored <a href="https://ivlabs.in/" target="_blank" rel="noopener">IvLabs</a> summer projects on anti-theft devices and self-balancing platforms.</p>
         </li>
       </ul>
     </section>
@@ -748,22 +765,28 @@ if (fine && !reduced) {
   });
 }
 
-/* ---------------- ribbons ----------------
-   Every ribbon is a streamline: its head rides a smooth vector field and the
-   last fifty positions are kept and stroked as one continuous curve, tapering
-   and dimming toward the tail. Drawn additively so crossings bloom, cleared
-   every frame rather than smeared, so the lines stay crisp instead of muddy.
-   The pointer coils them around itself; a click throws a shockwave. */
+/* ---------------- lattice ----------------
+   A cloud of points in real three dimensions, turned by a camera you steer with
+   the pointer and projected through a perspective divide. Neighbours are joined
+   when they are close *in space*, not on screen, so the web tears and reforms as
+   the structure rotates — that is what reads as depth. Nearer points are larger,
+   brighter and drawn last; far ones fade into the background colour.
+
+   Canvas rather than WebGL on purpose. This page fetches nothing from anywhere,
+   and a shader would not change that, but it would add a context that can be
+   lost, a compile that can fail, and a black rectangle when either happens. */
 (function () {
   const cv = document.getElementById("flow");
-  const ctx = cv.getContext("2d", { alpha: true });
+  const ctx = cv && cv.getContext("2d", { alpha: true });
   if (!ctx) return;
 
-  const LEN = 50, SEGS = 4, REACH = 260;
-  let w = 0, h = 0, ribbons = [], raf = 0, t = 0;
-  let mx = -1e5, my = -1e5, want = 0, grip = 0;
+  const FOV = 700, LINK = 260;
+  let SPREAD = 640;
+  let w = 0, h = 0, cx = 0, cy = 0;
+  let pts = [], raf = 0, t = 0;
+  let yaw = 0, pitch = 0, aimYaw = 0, aimPitch = 0;
   let colors = [], ink = .95, light = false;
-  const shocks = [];
+  const pulses = [];
 
   const css = n => getComputedStyle(root).getPropertyValue(n).trim();
   function theme() {
@@ -772,117 +795,186 @@ if (fine && !reduced) {
     light = root.dataset.theme === "light";
   }
 
-  function seed(r, x, y) {
-    x = x === undefined ? Math.random() * w : x;
-    y = y === undefined ? Math.random() * h : y;
-    r.pts = r.pts || new Float32Array(LEN * 2);
-    for (let i = 0; i < LEN; i++) { r.pts[i * 2] = x; r.pts[i * 2 + 1] = y; }
-    r.vx = 0; r.vy = 0;
-    r.c = (Math.random() * 3) | 0;
-    r.wgt = .7 + Math.random() * 1.5;
-    r.age = 0;
-    r.span = 500 + Math.random() * 700;
-    return r;
+  function build() {
+    // Cube root keeps the ball evenly filled instead of crowding the middle.
+    // Density and reach are tuned together: measured on a 1200x780 window this
+    // gives about seven neighbours a point, which reads as a lattice rather
+    // than as scattered dust or a solid mat.
+    const count = Math.round(Math.min(150, Math.max(48, (w * h) / 9000)));
+    // Grow the ball with the count so a wide window shows a *bigger* lattice at
+    // the same density, not the same one packed tighter. Links go up with the
+    // square of density, so without this a 1600px window pays for hundreds of
+    // extra segments and looks more like a mat for the trouble.
+    SPREAD = 640 * Math.cbrt(count / 104);
+    pts = [];
+    for (let i = 0; i < count; i++) {
+      const r = SPREAD * Math.cbrt(Math.random());
+      const a = Math.random() * Math.PI * 2, u = Math.random() * 2 - 1;
+      const s = Math.sqrt(1 - u * u);
+      pts.push({
+        hx: r * s * Math.cos(a), hy: r * s * Math.sin(a) * .66, hz: r * u,
+        x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0,
+        c: i % 3, ph: Math.random() * 6.283, sx: 0, sy: 0, sc: 0, near: 0,
+      });
+    }
+    for (const p of pts) { p.x = p.hx; p.y = p.hy; p.z = p.hz; }
   }
 
   function size() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
     w = innerWidth; h = innerHeight;
-    cv.width = w * dpr; cv.height = h * dpr;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     cv.style.width = w + "px"; cv.style.height = h + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.lineCap = "round"; ctx.lineJoin = "round";
-    const n = Math.max(34, Math.min(120, Math.round((w * h) / 17000)));
-    ribbons = new Array(n).fill(0).map(() => seed({}));
+    cx = w / 2; cy = h / 2;
+    build();
   }
 
-  /* three offset sines read like curl noise and cost almost nothing */
-  function angleAt(x, y) {
-    const s = .0015;
-    return (Math.sin(x * s + t) + Math.sin(y * s * 1.4 - t * .72) + Math.sin((x + y) * s * .55 + t * .42)) * 1.5;
+  /** Screen point back to a world point on the plane through the origin. */
+  function unproject(sx, sy, cyw, syw, cpt, spt) {
+    const x = sx - cx, y = sy - cy, z = 0;
+    const y1 = y * cpt + z * spt, z1 = z * cpt - y * spt;          // undo pitch
+    return [x * cyw - z1 * syw, y1, z1 * cyw + x * syw];           // undo yaw
   }
 
-  function advance(r) {
-    let x = r.pts[0], y = r.pts[1];
-    const a = angleAt(x, y);
-    r.vx = r.vx * .9 + Math.cos(a) * 1.55;
-    r.vy = r.vy * .9 + Math.sin(a) * 1.55;
+  function step() {
+    t += .0016;
+    yaw += (aimYaw - yaw) * .045;
+    pitch += (aimPitch - pitch) * .045;
 
-    if (grip > .01) {
-      const dx = x - mx, dy = y - my, d = Math.hypot(dx, dy);
-      if (d < REACH && d > 1) {
-        const f = (1 - d / REACH) * (1 - d / REACH) * grip;
-        r.vx += (-dy / d) * f * 8.5 + (dx / d) * f * 2.6;
-        r.vy += (dx / d) * f * 8.5 + (dy / d) * f * 2.6;
+    for (let i = pulses.length - 1; i >= 0; i--) {
+      pulses[i].r += 26;
+      pulses[i].amp *= .93;
+      if (pulses[i].amp < .4) pulses.splice(i, 1);
+    }
+
+    for (const p of pts) {
+      // A slow breath so the cloud is alive with nobody touching it.
+      const b = Math.sin(t * 6 + p.ph) * .35;
+      let tx = p.hx * (1 + b * .02), ty = p.hy * (1 + b * .02), tz = p.hz * (1 + b * .02);
+
+      for (const s of pulses) {
+        const dx = p.x - s.x, dy = p.y - s.y, dz = p.z - s.z;
+        const d = Math.hypot(dx, dy, dz) || 1;
+        const band = 1 - Math.min(1, Math.abs(d - s.r) / 150);
+        if (band > 0) {
+          // Speed added is band * amp regardless of range, so a point near the
+          // click is nudged, not flung.
+          const f = band * s.amp / d;
+          p.vx += dx * f; p.vy += dy * f; p.vz += dz * f;
+        }
       }
-    }
-
-    for (const s of shocks) {
-      const dx = x - s.x, dy = y - s.y, d = Math.hypot(dx, dy) || 1;
-      const band = Math.abs(d - s.r);
-      if (band < 120) {
-        const f = (1 - band / 120) * s.amp;
-        r.vx += (dx / d) * f;
-        r.vy += (dy / d) * f;
-      }
-    }
-
-    const sp = Math.hypot(r.vx, r.vy);
-    if (sp > 9) { r.vx = r.vx / sp * 9; r.vy = r.vy / sp * 9; }
-
-    x += r.vx; y += r.vy;
-    r.pts.copyWithin(2, 0, (LEN - 1) * 2);
-    r.pts[0] = x; r.pts[1] = y;
-
-    if (++r.age > r.span || x < -120 || x > w + 120 || y < -120 || y > h + 120) seed(r);
-  }
-
-  /* head-to-tail in four chunks so the ribbon can taper without a stroke per point */
-  function paint(r, glowPass) {
-    const per = (LEN - 1) / SEGS;
-    for (let s = 0; s < SEGS; s++) {
-      const from = Math.round(s * per), to = Math.round((s + 1) * per);
-      const fade = 1 - s / SEGS;
-      ctx.beginPath();
-      ctx.moveTo(r.pts[from * 2], r.pts[from * 2 + 1]);
-      for (let i = from + 1; i <= to; i++) ctx.lineTo(r.pts[i * 2], r.pts[i * 2 + 1]);
-      const alpha = glowPass ? ink * .07 * fade : ink * (light ? .42 : .58) * fade;
-      ctx.strokeStyle = "rgba(" + colors[r.c] + "," + alpha + ")";
-      ctx.lineWidth = (glowPass ? 11 : 2.6) * r.wgt * (.45 + .55 * fade);
-      ctx.stroke();
+      // Spring home, so a pulse deforms the cloud and then lets it settle.
+      p.vx += (tx - p.x) * .022; p.vy += (ty - p.y) * .022; p.vz += (tz - p.z) * .022;
+      p.vx *= .90; p.vy *= .90; p.vz *= .90;
+      p.x += p.vx; p.y += p.vy; p.z += p.vz;
     }
   }
+
+  function project() {
+    const ay = yaw + t * 9, ap = pitch;
+    const cyw = Math.cos(ay), syw = Math.sin(ay);
+    const cpt = Math.cos(ap), spt = Math.sin(ap);
+    for (const p of pts) {
+      const x1 = p.x * cyw + p.z * syw;
+      const z1 = p.z * cyw - p.x * syw;
+      const y2 = p.y * cpt - z1 * spt;
+      const z2 = z1 * cpt + p.y * spt;
+      const d = FOV + z2 + SPREAD;
+      p.sc = d > 1 ? FOV / d : 0;                 // behind the camera drops out
+      p.sx = cx + x1 * p.sc;
+      p.sy = cy + y2 * p.sc;
+      p.near = Math.max(0, Math.min(1, (p.sc - .35) / .75));
+    }
+    return { cyw, syw, cpt, spt };
+  }
+
+  /* Every segment and dot is sorted into one of three colours by one of LEVELS
+     brightness steps, then each bucket is drawn as a single path. A full-width
+     window links well over seven hundred pairs; stroking those one at a time
+     costs more than all the maths in this file put together and halved the
+     frame rate. Bucketing turns it into about twenty draw calls. */
+  const LEVELS = 7;
+  const segs = Array.from({ length: 3 * LEVELS }, () => []);
+  const dots = Array.from({ length: 3 * LEVELS }, () => []);
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
     ctx.globalCompositeOperation = light ? "source-over" : "lighter";
-    if (!light) for (const r of ribbons) paint(r, true);
-    for (const r of ribbons) paint(r, false);
+
+    for (let i = 0; i < segs.length; i++) { segs[i].length = 0; dots[i].length = 0; }
+
+    // --ink is .6 in light and .95 in dark, and a faint line shows far less
+    // against white than against near-black, so light needs the larger factor
+    // just to land in the same place.
+    const lineTop = ink * (light ? .58 : .46);
+    const dotTop = ink * (light ? 1.15 : 1);
+    const cut = .012 / lineTop * LEVELS;
+
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i];
+      if (a.sc <= 0) continue;
+      for (let j = i + 1; j < pts.length; j++) {
+        const b = pts[j];
+        if (b.sc <= 0) continue;
+        const dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z;
+        const d2 = dx * dx + dy * dy + dz * dz;
+        if (d2 > LINK * LINK) continue;
+        const close = 1 - Math.sqrt(d2) / LINK;
+        // Linear rather than squared: squaring left most of the web technically
+        // drawn and far too faint to see, which is why it looked like dust.
+        const rel = close * (.25 + .75 * (a.near + b.near) * .5) * LEVELS;
+        if (rel < cut) continue;
+        const bucket = a.c * LEVELS + (rel < LEVELS ? rel | 0 : LEVELS - 1);
+        segs[bucket].push(a.sx, a.sy, b.sx, b.sy);
+      }
+    }
+
+    // Links first, so the points sit on top of their own web.
+    ctx.lineWidth = 1;
+    for (let k = 0; k < segs.length; k++) {
+      const s = segs[k];
+      if (!s.length) continue;
+      ctx.strokeStyle = "rgba(" + colors[(k / LEVELS) | 0] + "," + ((k % LEVELS) + 1) / LEVELS * lineTop + ")";
+      ctx.beginPath();
+      for (let n = 0; n < s.length; n += 4) { ctx.moveTo(s[n], s[n + 1]); ctx.lineTo(s[n + 2], s[n + 3]); }
+      ctx.stroke();
+    }
+
+    for (const p of pts) {
+      if (p.sc <= 0) continue;
+      const r = (light ? 1.9 : 2.2) * p.sc * (.55 + p.near);
+      if (r < .3) continue;
+      const rel = (.3 + .7 * p.near) * LEVELS;
+      dots[p.c * LEVELS + (rel < LEVELS ? rel | 0 : LEVELS - 1)].push(p.sx, p.sy, r);
+    }
+    for (let k = 0; k < dots.length; k++) {
+      const s = dots[k];
+      if (!s.length) continue;
+      ctx.fillStyle = "rgba(" + colors[(k / LEVELS) | 0] + "," + ((k % LEVELS) + 1) / LEVELS * dotTop + ")";
+      ctx.beginPath();
+      for (let n = 0; n < s.length; n += 3) {
+        ctx.moveTo(s[n] + s[n + 2], s[n + 1]);
+        ctx.arc(s[n], s[n + 1], s[n + 2], 0, 6.283);
+      }
+      ctx.fill();
+    }
     ctx.globalCompositeOperation = "source-over";
   }
 
+  let frameCam = { cyw: 1, syw: 0, cpt: 1, spt: 0 };
   function frame() {
-    t += .0021;
-    grip += (want - grip) * .07;
-    for (let i = shocks.length - 1; i >= 0; i--) {
-      shocks[i].r += 12;
-      shocks[i].amp *= .975;
-      if (shocks[i].amp < .35) shocks.splice(i, 1);
-    }
-    for (const r of ribbons) advance(r);
+    step();
+    frameCam = project();
     draw();
     raf = requestAnimationFrame(frame);
   }
 
   const start = () => { if (!raf && !reduced) raf = requestAnimationFrame(frame); };
   const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  function still() { frameCam = project(); draw(); }
 
-  function still() {
-    for (let i = 0; i < LEN; i++) for (const r of ribbons) advance(r);
-    draw();
-  }
-
-  window.flowRetheme = () => { theme(); if (reduced) draw(); };
+  window.flowRetheme = () => { theme(); if (reduced) still(); };
 
   const glow = document.getElementById("cursor");
   let gx = 0, gy = 0, tx = 0, ty = 0, gaf = 0;
@@ -893,14 +985,24 @@ if (fine && !reduced) {
   }
 
   addEventListener("pointermove", e => {
-    mx = e.clientX; my = e.clientY; want = 1;
-    tx = mx; ty = my;
+    // Half a turn across the window either way: enough to feel like you are
+    // moving around the thing, not enough to make the page seasick.
+    aimYaw = ((e.clientX / w) - .5) * 1.1;
+    aimPitch = ((e.clientY / h) - .5) * -0.7;
+    tx = e.clientX; ty = e.clientY;
     if (fine && !reduced) { glow.style.opacity = ".85"; if (!gaf) { gx = tx; gy = ty; glide(); } }
   }, { passive: true });
-  addEventListener("pointerleave", () => { want = 0; glow.style.opacity = "0"; }, { passive: true });
+
+  addEventListener("pointerleave", () => {
+    aimYaw = 0; aimPitch = 0;
+    glow.style.opacity = "0";
+  }, { passive: true });
+
   addEventListener("pointerdown", e => {
-    shocks.push({ x: e.clientX, y: e.clientY, r: 0, amp: 7 });
-    if (shocks.length > 3) shocks.shift();
+    const { cyw, syw, cpt, spt } = frameCam;
+    const [x, y, z] = unproject(e.clientX, e.clientY, cyw, syw, cpt, spt);
+    pulses.push({ x, y, z, r: 0, amp: 11 });
+    if (pulses.length > 3) pulses.shift();
   }, { passive: true });
 
   addEventListener("resize", () => { size(); if (reduced) still(); }, { passive: true });
@@ -909,6 +1011,7 @@ if (fine && !reduced) {
   theme(); size();
   if (reduced) still(); else start();
 })();
+
 </script>
 </body>
 </html>
