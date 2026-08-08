@@ -766,11 +766,17 @@ if (fine && !reduced) {
 }
 
 /* ---------------- lattice ----------------
-   A cloud of points in real three dimensions, turned by a camera you steer with
-   the pointer and projected through a perspective divide. Neighbours are joined
-   when they are close *in space*, not on screen, so the web tears and reforms as
-   the structure rotates — that is what reads as depth. Nearer points are larger,
-   brighter and drawn last; far ones fade into the background colour.
+   A cloud of points in real three dimensions, projected through a perspective
+   divide. Neighbours are joined when they are close *in space*, not on screen,
+   so the web tears and reforms as the points move — that is what reads as
+   depth. Nearer points are larger, brighter and drawn last.
+
+   Nothing here rotates. An earlier version turned the whole cloud on a constant
+   yaw, and a rigid body coming round every seven seconds is legible as circular
+   motion: the eye locks onto it and the text in front becomes hard to read.
+   Instead each point wanders on its own three sines, at its own frequencies, so
+   the structure churns without ever going anywhere. The camera only drifts
+   within a few degrees, and only the pointer really moves it.
 
    Canvas rather than WebGL on purpose. This page fetches nothing from anywhere,
    and a shader would not change that, but it would add a context that can be
@@ -780,11 +786,13 @@ if (fine && !reduced) {
   const ctx = cv && cv.getContext("2d", { alpha: true });
   if (!ctx) return;
 
-  const FOV = 700, LINK = 260;
+  const FOV = 700, LINK = 260, GRAB = 215, THREAD = 175;
   let SPREAD = 640;
   let w = 0, h = 0, cx = 0, cy = 0;
   let pts = [], raf = 0, t = 0;
   let yaw = 0, pitch = 0, aimYaw = 0, aimPitch = 0;
+  let mx = 0, my = 0, mOn = false, mAmt = 0;       // pointer, on screen
+  let cwx = 0, cwy = 0, cwz = 0;                   // and the same point in the world
   let colors = [], ink = .95, light = false;
   const pulses = [];
 
@@ -814,7 +822,12 @@ if (fine && !reduced) {
       pts.push({
         hx: r * s * Math.cos(a), hy: r * s * Math.sin(a) * .66, hz: r * u,
         x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0,
-        c: i % 3, ph: Math.random() * 6.283, sx: 0, sy: 0, sc: 0, near: 0,
+        c: i % 3, sx: 0, sy: 0, sc: 0, near: 0, hot: 0,
+        // Own frequencies as well as own phases. Shared frequencies would drift
+        // in and out of unison and the cloud would read as one thing pulsing.
+        f1: 5.5 + Math.random() * 3.4, f2: 7.3 + Math.random() * 3.4, f3: 9.2 + Math.random() * 4,
+        q1: Math.random() * 6.283, q2: Math.random() * 6.283, q3: Math.random() * 6.283,
+        aw: 32 + Math.random() * 40,
       });
     }
     for (const p of pts) { p.x = p.hx; p.y = p.hy; p.z = p.hz; }
@@ -848,10 +861,40 @@ if (fine && !reduced) {
       if (pulses[i].amp < .4) pulses.splice(i, 1);
     }
 
+    // Ease the pointer's influence in and out. Switching it on a boolean made
+    // the threads appear and vanish in one frame every time the cursor crossed
+    // the window edge.
+    mAmt += ((mOn ? 1 : 0) - mAmt) * .07;
+
+    // Where the pointer is in the world, using the camera from the last frame.
+    // A frame of lag is invisible and saves projecting twice.
+    if (mAmt > .01) {
+      const c = frameCam;
+      const p = unproject(mx, my, c.cyw, c.syw, c.cpt, c.spt);
+      cwx = p[0]; cwy = p[1]; cwz = p[2];
+    }
+
     for (const p of pts) {
-      // A slow breath so the cloud is alive with nobody touching it.
-      const b = Math.sin(t * 6 + p.ph) * .35;
-      let tx = p.hx * (1 + b * .02), ty = p.hy * (1 + b * .02), tz = p.hz * (1 + b * .02);
+      // Three sines whose periods never line up, so a point traces a path that
+      // does not repeat on any timescale you would notice. Amplitude is a
+      // useful fraction of LINK: enough that neighbours are gained and lost,
+      // not so much that the lattice comes apart into dust.
+      const tx = p.hx + Math.sin(t * p.f1 + p.q1) * p.aw;
+      const ty = p.hy + Math.sin(t * p.f2 + p.q2) * p.aw * .7;
+      const tz = p.hz + Math.sin(t * p.f3 + p.q3) * p.aw;
+
+      // The pointer carries a bubble through the cloud and the lattice parts
+      // around it. This is in world space, so it pushes points away in depth
+      // too rather than only sideways.
+      if (mAmt > .01) {
+        const dx = p.x - cwx, dy = p.y - cwy, dz = p.z - cwz;
+        const d2 = dx * dx + dy * dy + dz * dz;
+        if (d2 < GRAB * GRAB) {
+          const d = Math.sqrt(d2) || 1;
+          const f = (1 - d / GRAB) * 1.9 * mAmt;
+          p.vx += dx / d * f; p.vy += dy / d * f; p.vz += dz / d * f;
+        }
+      }
 
       for (const s of pulses) {
         const dx = p.x - s.x, dy = p.y - s.y, dz = p.z - s.z;
@@ -864,7 +907,8 @@ if (fine && !reduced) {
           p.vx += dx * f; p.vy += dy * f; p.vz += dz * f;
         }
       }
-      // Spring home, so a pulse deforms the cloud and then lets it settle.
+      // Spring to the wandering target, so the pointer and a pulse both deform
+      // the cloud and then let it recover.
       p.vx += (tx - p.x) * .022; p.vy += (ty - p.y) * .022; p.vz += (tz - p.z) * .022;
       p.vx *= .90; p.vy *= .90; p.vz *= .90;
       p.x += p.vx; p.y += p.vy; p.z += p.vz;
@@ -872,7 +916,11 @@ if (fine && !reduced) {
   }
 
   function project() {
-    const ay = yaw + t * 9, ap = pitch;
+    // A slow, aimless drift so the cloud is alive when nobody is touching it.
+    // Both terms are bounded sines with periods around half a minute — there is
+    // deliberately no term that grows with t, because that is a spin.
+    const ay = yaw + Math.sin(t * 2.1) * .06 + Math.sin(t * 3.7 + 2) * .035;
+    const ap = pitch + Math.sin(t * 2.9 + 1.3) * .045;
     const cyw = Math.cos(ay), syw = Math.sin(ay);
     const cpt = Math.cos(ap), spt = Math.sin(ap);
     for (const p of pts) {
@@ -885,6 +933,11 @@ if (fine && !reduced) {
       p.sx = cx + x1 * p.sc;
       p.sy = cy + y2 * p.sc;
       p.near = Math.max(0, Math.min(1, (p.sc - .35) / .75));
+      p.hot = 0;
+      if (mAmt > .01 && p.sc > 0) {
+        const sd = Math.hypot(p.sx - mx, p.sy - my);
+        if (sd < THREAD) p.hot = (1 - sd / THREAD) * mAmt;
+      }
     }
     return { cyw, syw, cpt, spt };
   }
@@ -897,6 +950,7 @@ if (fine && !reduced) {
   const LEVELS = 7;
   const segs = Array.from({ length: 3 * LEVELS }, () => []);
   const dots = Array.from({ length: 3 * LEVELS }, () => []);
+  const wires = Array.from({ length: 3 * LEVELS }, () => []);
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
@@ -941,11 +995,30 @@ if (fine && !reduced) {
       ctx.stroke();
     }
 
+    // Threads from the pointer to whatever is near it, so the cursor is joined
+    // into the lattice rather than hovering over a picture of one.
+    if (mAmt > .01) {
+      for (let i = 0; i < wires.length; i++) wires[i].length = 0;
+      for (const p of pts) {
+        if (p.sc <= 0 || p.hot <= 0) continue;
+        const rel = p.hot * LEVELS;
+        wires[p.c * LEVELS + (rel < LEVELS ? rel | 0 : LEVELS - 1)].push(p.sx, p.sy);
+      }
+      for (let k = 0; k < wires.length; k++) {
+        const s = wires[k];
+        if (!s.length) continue;
+        ctx.strokeStyle = "rgba(" + colors[(k / LEVELS) | 0] + "," + ((k % LEVELS) + 1) / LEVELS * lineTop * 1.15 + ")";
+        ctx.beginPath();
+        for (let n = 0; n < s.length; n += 2) { ctx.moveTo(mx, my); ctx.lineTo(s[n], s[n + 1]); }
+        ctx.stroke();
+      }
+    }
+
     for (const p of pts) {
       if (p.sc <= 0) continue;
-      const r = (light ? 1.9 : 2.2) * p.sc * (.55 + p.near);
+      const r = (light ? 1.9 : 2.2) * p.sc * (.55 + p.near) * (1 + p.hot * 1.2);
       if (r < .3) continue;
-      const rel = (.3 + .7 * p.near) * LEVELS;
+      const rel = Math.min(1, .3 + .7 * p.near + p.hot * .7) * LEVELS;
       dots[p.c * LEVELS + (rel < LEVELS ? rel | 0 : LEVELS - 1)].push(p.sx, p.sy, r);
     }
     for (let k = 0; k < dots.length; k++) {
@@ -990,11 +1063,18 @@ if (fine && !reduced) {
     aimYaw = ((e.clientX / w) - .5) * 1.1;
     aimPitch = ((e.clientY / h) - .5) * -0.7;
     tx = e.clientX; ty = e.clientY;
-    if (fine && !reduced) { glow.style.opacity = ".85"; if (!gaf) { gx = tx; gy = ty; glide(); } }
+    // The bubble and the threads are for a real cursor only. On a touchscreen
+    // there is nothing hovering, and a bubble left behind by the last tap would
+    // sit there pushing the lattice open for good.
+    if (fine && !reduced) {
+      mx = e.clientX; my = e.clientY; mOn = true;
+      glow.style.opacity = ".85"; if (!gaf) { gx = tx; gy = ty; glide(); }
+    }
   }, { passive: true });
 
   addEventListener("pointerleave", () => {
     aimYaw = 0; aimPitch = 0;
+    mOn = false;
     glow.style.opacity = "0";
   }, { passive: true });
 
