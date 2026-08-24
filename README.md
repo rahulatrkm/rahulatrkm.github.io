@@ -2,7 +2,7 @@
 
 My personal site — [rahulatrkm.github.io](https://rahulatrkm.github.io/).
 
-A single hand-written `index.html`: no framework, no build step, no tracking, no cookies.
+The home page is a single hand-written `index.html`: no framework, no build step, no tracking, no cookies.
 The backdrop is a cloud of points in real three dimensions, joined to their neighbours in
 space and projected through a perspective divide: the pointer turns the camera, a click
 sends a pulse through it, and the web tears and reforms as the structure rotates. Canvas
@@ -14,3 +14,4 @@ The source of truth lives in [`businesses/rahulatrkm.github.io/`](https://github
 and is pushed here by `businesses/deploy.py`.
 
 The product portfolio it links to lives at [/portfolio/](https://rahulatrkm.github.io/portfolio/).
+The short note on asynchronous chat etiquette lives at [/nohello/](https://rahulatrkm.github.io/nohello/).

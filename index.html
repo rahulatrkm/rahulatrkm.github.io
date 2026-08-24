@@ -317,6 +317,8 @@
 
   footer{margin-top:84px; padding:26px 0 64px; border-top:1px solid var(--line);
          color:var(--text-3); font-size:13px; display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between}
+  footer a{color:var(--text-2); border-bottom:1px solid var(--line-2); transition:color .2s, border-color .2s}
+  footer a:hover{color:var(--text); border-bottom-color:var(--a1)}
 
   /* ================= reveal ================= */
   .rv{opacity:0; transform:translateY(24px); transition:opacity .75s cubic-bezier(.2,.7,.3,1), transform .75s cubic-bezier(.2,.7,.3,1)}
@@ -589,7 +591,7 @@
 
   <footer>
     <span>© <span id="yr">2026</span> Rahul — Hyderabad, India</span>
-    <span>One hand-written file. No framework, no tracking, no cookies.</span>
+    <span>One hand-written file. No framework, no tracking, no cookies. · <a href="/nohello/">A note before you message</a></span>
   </footer>
 </div>
 

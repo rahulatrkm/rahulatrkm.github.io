@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>No Hello — Rahul</title>
+<meta name="description" content="Please say hello and include your question in the same message. A small note about kinder, faster asynchronous communication." />
+<meta name="author" content="Rahul" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#11100f" />
+<link rel="canonical" href="https://rahulatrkm.github.io/nohello/" />
+<meta property="og:title" content="No Hello — Rahul" />
+<meta property="og:description" content="Hello is welcome. Waiting isn't. Please include your question in the same message." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://rahulatrkm.github.io/nohello/" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ff735c'/><path d='M7 8h18v12H14l-5 4v-4H7z' fill='%2311100f'/><circle cx='12' cy='14' r='1.3' fill='%23ff735c'/><circle cx='16' cy='14' r='1.3' fill='%23ff735c'/><circle cx='20' cy='14' r='1.3' fill='%23ff735c'/></svg>" />
+<style>
+  :root{
+    --ink:#f7f3ea;
+    --muted:#aaa59c;
+    --dim:#716d66;
+    --paper:#11100f;
+    --paper-2:#181715;
+    --panel:#1e1c1a;
+    --line:#36322e;
+    --coral:#ff735c;
+    --yellow:#f4c95d;
+    --mint:#6bd6aa;
+    --red:#ff8a78;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    min-width:320px;
+    background:
+      linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),
+      radial-gradient(ellipse at 50% -10%,#302019 0,transparent 48%),
+      var(--paper);
+    background-size:40px 40px,40px 40px,100% 720px,auto;
+    color:var(--ink);
+    font-family:"Aptos","Trebuchet MS",sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:inherit}
+  button{font:inherit}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+  ::selection{background:var(--coral);color:var(--paper)}
+  .skip{
+    position:fixed;
+    top:0;
+    left:-999px;
+    z-index:10;
+    padding:10px 14px;
+    background:var(--yellow);
+    color:var(--paper);
+    font-weight:800;
+  }
+  .skip:focus{left:0}
+  .shell{width:min(1120px,calc(100% - 40px));margin:0 auto}
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    min-height:72px;
+    border-bottom:1px solid var(--line);
+  }
+  .brand{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    color:var(--ink);
+    font-family:Consolas,"Courier New",monospace;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:0;
+    text-decoration:none;
+  }
+  .brand-mark{
+    display:grid;
+    width:30px;
+    height:30px;
+    place-items:center;
+    border-radius:7px;
+    background:var(--coral);
+    color:var(--paper);
+    font-family:"Aptos Display","Trebuchet MS",sans-serif;
+    font-size:15px;
+    font-weight:900;
+  }
+  .back{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    color:var(--muted);
+    font-size:13px;
+    font-weight:700;
+    text-decoration:none;
+  }
+  .back:hover{color:var(--ink)}
+  .back svg{width:16px;height:16px}
+  .hero{
+    display:grid;
+    min-height:500px;
+    padding:clamp(72px,10vw,130px) 0 84px;
+    align-content:center;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    margin:0 0 20px;
+    color:var(--coral);
+    font-family:Consolas,"Courier New",monospace;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+  }
+  h1{
+    max-width:900px;
+    margin:0;
+    font-family:"Aptos Display","Trebuchet MS",sans-serif;
+    font-size:clamp(3.5rem,11vw,8.5rem);
+    font-weight:900;
+    letter-spacing:0;
+    line-height:.84;
+  }
+  h1 span{color:var(--coral)}
+  .lede{
+    max-width:700px;
+    margin:36px 0 0;
+    color:var(--muted);
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(1.25rem,2.8vw,1.8rem);
+    line-height:1.45;
+  }
+  .lede strong{color:var(--ink);font-weight:700}
+  main section{padding:clamp(72px,9vw,112px) 0;border-bottom:1px solid var(--line)}
+  .section-head{
+    display:grid;
+    grid-template-columns:72px minmax(0,1fr);
+    gap:24px;
+    margin-bottom:42px;
+    align-items:start;
+  }
+  .number{
+    color:var(--coral);
+    font-family:Consolas,"Courier New",monospace;
+    font-size:12px;
+    font-weight:700;
+    padding-top:9px;
+  }
+  h2{
+    max-width:780px;
+    margin:0;
+    font-family:"Aptos Display","Trebuchet MS",sans-serif;
+    font-size:clamp(2rem,5vw,4rem);
+    font-weight:850;
+    letter-spacing:0;
+    line-height:1.02;
+  }
+  .comparison{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .example{
+    position:relative;
+    min-width:0;
+    padding:clamp(22px,4vw,36px);
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:rgba(30,28,26,.88);
+    overflow:hidden;
+  }
+  .example::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--accent)}
+  .example.bad{--accent:var(--red)}
+  .example.good{--accent:var(--mint)}
+  .label{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin:0 0 28px;
+    color:var(--accent);
+    font-family:Consolas,"Courier New",monospace;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  .label span{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .messages{display:grid;gap:15px}
+  .message{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start}
+  .avatar{
+    display:grid;
+    width:38px;
+    height:38px;
+    place-items:center;
+    border:1px solid var(--line);
+    border-radius:50%;
+    background:#292622;
+    color:var(--yellow);
+    font-size:12px;
+    font-weight:850;
+  }
+  .message.you .avatar{color:var(--mint)}
+  .meta{display:flex;gap:8px;align-items:baseline;font-size:12px}
+  .meta b{color:var(--ink)}
+  .meta time{color:var(--dim);font-variant-numeric:tabular-nums}
+  .bubble{
+    width:fit-content;
+    max-width:100%;
+    margin-top:5px;
+    padding:10px 13px;
+    border-radius:3px 8px 8px 8px;
+    background:#292622;
+    color:#d8d3ca;
+    overflow-wrap:anywhere;
+  }
+  .wait{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:2px 0 2px 50px;
+    color:var(--dim);
+    font-family:Consolas,"Courier New",monospace;
+    font-size:11px;
+  }
+  .wait::before,.wait::after{content:"";height:1px;flex:1;background:var(--line)}
+  .result{margin:26px 0 0;color:var(--muted);font-size:14px}
+  .result strong{color:var(--ink)}
+  .principle{
+    display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);
+    gap:clamp(40px,8vw,100px);
+    align-items:start;
+  }
+  .principle-copy p{
+    max-width:620px;
+    margin:0;
+    color:var(--muted);
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(1.15rem,2.3vw,1.45rem);
+    line-height:1.65;
+  }
+  .principle-copy p+p{margin-top:24px}
+  .principle-copy strong{color:var(--ink)}
+  .recipe{margin:0;display:grid;gap:0;border-top:1px solid var(--line)}
+  .recipe div{
+    display:grid;
+    grid-template-columns:42px 1fr;
+    gap:12px;
+    padding:20px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .recipe dt{
+    color:var(--coral);
+    font-family:Consolas,"Courier New",monospace;
+    font-size:12px;
+    font-weight:700;
+  }
+  .recipe dd{margin:0}
+  .recipe b{display:block;font-size:15px}
+  .recipe span{display:block;margin-top:3px;color:var(--muted);font-size:13px}
+  .send{
+    padding:clamp(84px,12vw,150px) 0;
+    text-align:center;
+  }
+  .send p{
+    margin:0 auto;
+    max-width:820px;
+    font-family:"Aptos Display","Trebuchet MS",sans-serif;
+    font-size:clamp(2.3rem,7vw,6rem);
+    font-weight:900;
+    letter-spacing:0;
+    line-height:.96;
+  }
+  .send p span{color:var(--yellow)}
+  .send a{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    margin-top:38px;
+    padding:12px 18px;
+    border:1px solid var(--coral);
+    border-radius:7px;
+    background:var(--coral);
+    color:var(--paper);
+    font-size:14px;
+    font-weight:850;
+    text-decoration:none;
+  }
+  .send a:hover{background:transparent;color:var(--coral)}
+  .send svg{width:16px;height:16px}
+  footer{
+    display:flex;
+    justify-content:space-between;
+    gap:24px;
+    padding:28px 0 48px;
+    color:var(--dim);
+    font-family:Consolas,"Courier New",monospace;
+    font-size:11px;
+  }
+  footer a:hover{color:var(--ink)}
+  .hero>*{animation:arrive .7s cubic-bezier(.2,.8,.2,1) both}
+  .hero h1{animation-delay:.08s}
+  .hero .lede{animation-delay:.16s}
+  @keyframes arrive{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  @media(max-width:760px){
+    .shell{width:min(100% - 28px,1120px)}
+    .hero{min-height:auto;padding:72px 0 68px}
+    h1{font-size:clamp(3.4rem,20vw,6.2rem)}
+    .section-head{grid-template-columns:1fr;gap:9px}
+    .number{padding:0}
+    .comparison,.principle{grid-template-columns:1fr}
+    .comparison{gap:14px}
+    .principle{gap:48px}
+    footer{flex-direction:column}
+  }
+  @media(max-width:430px){
+    .topbar{min-height:64px}
+    .brand{font-size:12px}
+    .back span{display:none}
+    .example{padding:22px 17px}
+    .message{grid-template-columns:32px minmax(0,1fr);gap:9px}
+    .avatar{width:32px;height:32px}
+    .wait{margin-left:41px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .hero>*{animation:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#examples">Skip to the examples</a>
+
+<header class="shell topbar">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">R</span> rahul / async etiquette</a>
+  <a class="back" href="/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+    <span>Back to my site</span>
+  </a>
+</header>
+
+<div class="shell">
+  <section class="hero" aria-labelledby="title">
+    <p class="eyebrow">A tiny request for chat</p>
+    <h1 id="title">Please don't just say <span>hello.</span></h1>
+    <p class="lede"><strong>Hello is welcome. Waiting isn't.</strong> Say hi and include your question in the same message.</p>
+  </section>
+
+  <main>
+    <section id="examples" aria-labelledby="examples-title">
+      <div class="section-head">
+        <span class="number">01 / Compare</span>
+        <h2 id="examples-title">One message saves a whole round trip.</h2>
+      </div>
+
+      <div class="comparison">
+        <article class="example bad">
+          <p class="label"><span aria-hidden="true"></span> Please avoid</p>
+          <div class="messages" aria-label="An inefficient chat example">
+            <div class="message you">
+              <span class="avatar" aria-hidden="true">Y</span>
+              <div><div class="meta"><b>You</b><time>10:14</time></div><p class="bubble">Hey Rahul</p></div>
+            </div>
+            <p class="wait">48 minutes later</p>
+            <div class="message">
+              <span class="avatar" aria-hidden="true">R</span>
+              <div><div class="meta"><b>Rahul</b><time>11:02</time></div><p class="bubble">Hey! What's up?</p></div>
+            </div>
+            <p class="wait">2 minutes later</p>
+            <div class="message you">
+              <span class="avatar" aria-hidden="true">Y</span>
+              <div><div class="meta"><b>You</b><time>11:04</time></div><p class="bubble">Could you review the API proposal?</p></div>
+            </div>
+          </div>
+          <p class="result"><strong>The useful part arrived 50 minutes late.</strong> Until then, neither person could move the conversation forward.</p>
+        </article>
+
+        <article class="example good">
+          <p class="label"><span aria-hidden="true"></span> Send this instead</p>
+          <div class="messages" aria-label="An efficient chat example">
+            <div class="message you">
+              <span class="avatar" aria-hidden="true">Y</span>
+              <div><div class="meta"><b>You</b><time>10:14</time></div><p class="bubble">Hey Rahul! Could you review the API proposal before Thursday? I'm unsure about the retry strategy. The draft is linked here.</p></div>
+            </div>
+            <p class="wait">when Rahul is free</p>
+            <div class="message">
+              <span class="avatar" aria-hidden="true">R</span>
+              <div><div class="meta"><b>Rahul</b><time>11:02</time></div><p class="bubble">Yep. I'll leave comments this afternoon.</p></div>
+            </div>
+          </div>
+          <p class="result"><strong>The first reply can be an answer.</strong> The greeting stays; only the unnecessary wait disappears.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="why-title">
+      <div class="section-head">
+        <span class="number">02 / Why</span>
+        <h2 id="why-title">Chat works best when it can be asynchronous.</h2>
+      </div>
+      <div class="principle">
+        <div class="principle-copy">
+          <p>A message should give its recipient enough information to help whenever they next have a moment. A lone greeting turns chat into a doorbell: both people have to be present before anything begins.</p>
+          <p>This is <strong>not a request to be abrupt</strong>. Be warm, add context, and ask the question. Put all three in one message.</p>
+        </div>
+        <dl class="recipe">
+          <div><dt>01</dt><dd><b>Context</b><span>What are we talking about?</span></dd></div>
+          <div><dt>02</dt><dd><b>The ask</b><span>What do you need from me?</span></dd></div>
+          <div><dt>03</dt><dd><b>Timing</b><span>When does it matter?</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="send" aria-label="Closing thought">
+      <p>Say hello.<br /><span>Then keep typing.</span></p>
+      <a href="mailto:rahulatrkm@gmail.com?subject=Hello%20%2B%20context">
+        Send Rahul a useful message
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <span>Written by Rahul in Hyderabad.</span>
+    <a href="https://nohello.net/en/" target="_blank" rel="noopener">Inspired by the No Hello movement.</a>
+  </footer>
+</div>
+</body>
+</html>
